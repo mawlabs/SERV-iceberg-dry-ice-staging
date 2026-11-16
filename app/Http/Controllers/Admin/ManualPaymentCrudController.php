@@ -328,12 +328,12 @@ class ManualPaymentCrudController extends CrudController
 
             if ($invoiceable instanceof Order) {
                 $invoiceable->update(['payment_status' => 'paid']);
-                $this->safeSendOrderMail($invoiceable->email, $invoiceable);
+//                $this->safeSendOrderMail($invoiceable->email, $invoiceable);
             } elseif ($invoiceable instanceof RecurringOrder) {
                 $invoiceable->update(['recurring_payment_status' => 1]);
                 $invoiceable->loadMissing('order');
                 if ($invoiceable->order) {
-                    $this->safeSendOrderMail($invoiceable->order->email, $invoiceable, 'recurring');
+//                    $this->safeSendOrderMail($invoiceable->order->email, $invoiceable, 'recurring');
                 }
             }
 
