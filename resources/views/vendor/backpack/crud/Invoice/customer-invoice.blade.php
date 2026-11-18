@@ -395,7 +395,6 @@
             font-size: 13px;
         }
 
-        #order-refs-table.editing-finalized .remove-ref-btn { display: none; }
 
         footer { display: none; }
     </style>
@@ -498,7 +497,7 @@
                     <td>${fmt(li.total_price)}</td>
                     <td>${fmt(li.gst)}</td>
                     <td>${fmt(li.pst)}</td>
-                    <td>${li.manual ? `<button class="remove-line-btn" data-id="${li.id}" title="Remove this line"><i class="la la-times-circle"></i></button>` : ''}</td>
+                    <td>${(li.manual || editing) ? `<button class="remove-line-btn" data-id="${li.id}" title="Remove this line"><i class="la la-times-circle"></i></button>` : ''}</td>
                 </tr>
             `);
                 });
@@ -596,11 +595,23 @@
             document.getElementById('order-refs-body').addEventListener('click', function (e) {
                 const btn = e.target.closest('.remove-ref-btn');
                 if (!btn) return;
-                sendDraftAction({
+                const remove = () => sendDraftAction({
                     action: 'remove_order_ref',
                     invoiceable_type: btn.dataset.type,
                     invoiceable_id: btn.dataset.id
                 });
+                if (currentDraft && currentDraft.status === 'finalized') {
+                    Swal.fire({
+                        title: 'Remove this order?',
+                        text: 'Its lines come off the invoice and the order can be invoiced again. The change is saved straight away.',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#e3342f',
+                        confirmButtonText: 'Yes, remove it'
+                    }).then(result => { if (result.isConfirmed) remove(); });
+                } else {
+                    remove();
+                }
             });
 
             document.getElementById('new-line-item').addEventListener('change', function () {

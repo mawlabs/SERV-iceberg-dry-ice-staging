@@ -508,13 +508,16 @@ class InvoiceGeneratorController extends Controller
 
         switch ($action) {
             case 'remove_order_ref':
-                if ($editingFinalized) {
-                    return response()->json(['success' => false, 'message' => 'Orders cannot be removed from a finalized invoice.'], 422);
-                }
                 $request->validate([
                     'invoiceable_type' => 'required|string',
                     'invoiceable_id'   => 'required',
                 ]);
+
+                // An unpaid finalized invoice can lose an order too, but never its last one
+                // (delete the invoice instead).
+                if ($editingFinalized && InvoiceOrders::where('invoice_id', $invoice->id)->count() <= 1) {
+                    return response()->json(['success' => false, 'message' => 'An invoice needs at least one order. To remove everything, delete the invoice instead.'], 422);
+                }
 
                 // Removing the pivot row releases the order's reservation.
                 InvoiceOrders::where('invoice_id', $invoice->id)
@@ -527,6 +530,13 @@ class InvoiceGeneratorController extends Controller
                 InvoiceLineItems::where('invoice_id', $invoice->id)
                     ->whereNotIn('order_id', $remainingParentIds ?: [0])
                     ->delete();
+
+                // A finalized invoice had stamped its number on the order; release it so the
+                // order shows up as not yet invoiced again.
+                if ($editingFinalized) {
+                    $model = $request->invoiceable_type === RecurringOrder::class ? RecurringOrder::class : Order::class;
+                    $model::where('id', $request->invoiceable_id)->where('invoice_id', $invoice->id)->update(['invoice_id' => null]);
+                }
                 break;
 
             case 'add_flat_charge':
@@ -592,10 +602,11 @@ class InvoiceGeneratorController extends Controller
 
             case 'remove_line_item':
                 $request->validate(['line_item_id' => 'required|integer']);
-                // Only lines added by hand (no order behind them) can be removed.
+                // On a draft only lines added by hand (no order behind them) can be removed.
+                // On an unpaid finalized invoice any line can be corrected.
                 InvoiceLineItems::where('invoice_id', $invoice->id)
                     ->where('id', $request->line_item_id)
-                    ->whereNull('order_id')
+                    ->when(!$editingFinalized, fn ($q) => $q->whereNull('order_id'))
                     ->delete();
                 break;
 
