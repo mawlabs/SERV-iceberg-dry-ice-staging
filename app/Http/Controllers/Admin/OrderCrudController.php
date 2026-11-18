@@ -1698,7 +1698,7 @@ class OrderCrudController extends CrudController
         }
     }
 
-    public function manualCreateModal()
+    public function manualCreateModal(Request $request)
     {
         $customers = Customer::orderBy('name')->get();
 
@@ -1722,6 +1722,15 @@ class OrderCrudController extends CrudController
             'delivery_time'    => '17:00',
             'notes'            => '',
         ];
+
+        // Opened from a customer's page ("New standing order"): start with that customer, and
+        // with Recurring set to Yes when asked.
+        if ($request->filled('customer_id') && $customers->contains('id', (int) $request->customer_id)) {
+            $defaultValues['customer_id'] = (int) $request->customer_id;
+        }
+        if ($request->query('recurring') === Order::RECURRING) {
+            $defaultValues['recurring'] = Order::RECURRING;
+        }
 
         return view(
             'vendor.backpack.crud.inc.manual_order_modal',

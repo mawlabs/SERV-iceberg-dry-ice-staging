@@ -15,10 +15,16 @@
 <div class="card mt-5" id="standing-orders-section">
     <div class="row">
         <div class="col-12 px-4">
-            <h3 class="form-group-heading m-0 mb-4">
-                <i class="la la-redo-alt me-2"></i> Standing Orders
-                <small class="text-muted fs-6">{{ count($standingOrders) }}</small>
-            </h3>
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="form-group-heading m-0">
+                    <i class="la la-redo-alt me-2"></i> Standing Orders
+                    <small class="text-muted fs-6">{{ count($standingOrders) }}</small>
+                </h3>
+                <a href="{{ backpack_url('orders') . '?' . http_build_query(['new_order' => 1, 'customer_id' => $entry->id, 'recurring' => 'recurring']) }}"
+                   class="btn btn-primary btn-sm">
+                    <i class="la la-plus"></i> New standing order
+                </a>
+            </div>
             @if(count($standingOrders))
                 <div class="table-responsive">
                     <table class="table table-bordered table-sm align-middle">

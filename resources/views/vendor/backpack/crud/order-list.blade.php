@@ -625,10 +625,21 @@
                 }
             });
 
+            // Arriving from a customer's page with ?new_order=1&customer_id=..&recurring=recurring opens
+            // the New Order form once, already filled in for that customer.
+            const startParams = new URLSearchParams(window.location.search);
+            let presetPending = startParams.has('new_order');
+
             function loadModalContent(action, orderId = null, origin = 'manual') {
                 let url;
                 if (action === 'create') {
                     url = '/admin/orders/manual/modal/create';
+                    if (presetPending) {
+                        const preset = new URLSearchParams();
+                        ['customer_id', 'recurring'].forEach(k => { if (startParams.get(k)) preset.set(k, startParams.get(k)); });
+                        url += '?' + preset.toString();
+                        presetPending = false;
+                    }
                 }
                 else
                 { // Editing existing order
@@ -648,6 +659,10 @@
                     .html(` <div class="p-4 text-center text-danger"> Failed to load order. </div> `);
                     console.error(xhr);
                 });
+            }
+
+            if (presetPending) {
+                loadModalContent('create');
             }
 
             function validateForm() {
