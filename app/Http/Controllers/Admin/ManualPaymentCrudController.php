@@ -372,9 +372,10 @@ class ManualPaymentCrudController extends CrudController
     {
         try {
             $info  = $this->resolveCustomerInfo($invoice);
-            $email = $info->email ?? ($invoice->customer->email ?? null);
+            $recipients = \App\Models\Customer::splitEmails($info->email ?? ($invoice->customer->email ?? null));
+            $email = $recipients ? mb_substr(implode(', ', $recipients), 0, 255) : null;
 
-            if (empty($email)) {
+            if (empty($recipients)) {
                 \Log::warning('Consolidated invoice email skipped — no customer email for invoice ' . $invoice->id);
                 return;
             }
@@ -395,7 +396,7 @@ class ManualPaymentCrudController extends CrudController
                 'totalAmount'      => $invoice->total_amount,
             ])->output();
 
-            Mail::to($email)->send(new ConsolidatedInvoiceMail($invoice, $invoice->customer, $pdfData));
+            Mail::to($recipients)->send(new ConsolidatedInvoiceMail($invoice, $invoice->customer, $pdfData));
 
             $this->logInvoiceEmail($invoice->id, $email, \App\Models\InvoiceEmailLog::STATUS_SENT);
         } catch (\Throwable $e) {

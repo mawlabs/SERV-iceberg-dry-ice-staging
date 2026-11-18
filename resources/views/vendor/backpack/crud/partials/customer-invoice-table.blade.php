@@ -64,7 +64,7 @@
                                     onclick="sendInvoiceEmail(this)"
                                     data-url="{{ route('consolidated.invoice.email', $invoice->id) }}"
                                     data-label="#{{ $invoice->invoice_number }}"
-                                    data-email="{{ $invoice->customer->email ?? ($entry->email ?? '') }}"
+                                    data-email="{{ implode(', ', ($invoice->customer ?? $entry)->emailAddresses()) }}"
                                     data-invoice-id="{{$invoice->id}}"
                                     title="Mail Invoice">
                                 <i class=""></i>

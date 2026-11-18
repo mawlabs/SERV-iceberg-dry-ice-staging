@@ -48,9 +48,9 @@
                             </div>
 
                             <div class="form-group col-md-4">
-                                <label for="email">Email</label>
-                                <input type="email" class="form-control" id="email" name="email"
-                                       value="{{ old('email', $entry->email ?? '') }}" placeholder="Email">
+                                <label for="email">Email <small class="text-muted">separate several with commas; invoices go to all</small></label>
+                                <input type="text" class="form-control" id="email" name="email"
+                                       value="{{ old('email', $entry->email ?? '') }}" placeholder="name@company.com, other@company.com">
                             </div>
 
                             <div class="form-group col-md-4">

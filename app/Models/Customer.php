@@ -31,6 +31,31 @@ class Customer extends Authenticatable
 
     protected $hidden = ['password'];
 
+    /**
+     * Split a stored email field into its separate addresses. A customer's email field can
+     * hold several (comma, semicolon or space separated), e.g. a billing and an owner address.
+     */
+    public static function splitEmails(?string $value): array
+    {
+        $parts = preg_split('/[\s,;]+/', (string) $value, -1, PREG_SPLIT_NO_EMPTY);
+
+        return array_values(array_unique($parts));
+    }
+
+    /** The valid addresses invoices are sent to. */
+    public function emailAddresses(): array
+    {
+        return array_values(array_filter(self::splitEmails($this->email), fn ($a) => filter_var($a, FILTER_VALIDATE_EMAIL)));
+    }
+
+    /** Tidy a typed list into "a@x.com, b@x.com", or null when empty. */
+    public static function normalizeEmails(?string $value): ?string
+    {
+        $addresses = self::splitEmails($value);
+
+        return $addresses ? implode(', ', $addresses) : null;
+    }
+
 
     // Customer.php
     public function orders()

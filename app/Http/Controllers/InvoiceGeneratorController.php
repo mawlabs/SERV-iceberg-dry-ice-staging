@@ -914,9 +914,11 @@ class InvoiceGeneratorController extends Controller
                 }
             }
 
-            $email = $customer->email ?? null;
+            // The customer's email field can hold several addresses; the invoice goes to all of them.
+            $recipients = $customer ? $customer->emailAddresses() : [];
+            $email = $recipients ? mb_substr(implode(', ', $recipients), 0, 255) : null;
 
-            if (empty($email)) {
+            if (empty($recipients)) {
                 return response()->json([
                     'success' => false,
                     'message' => 'No customer email found for this invoice.',
@@ -946,13 +948,13 @@ class InvoiceGeneratorController extends Controller
                 ->setOption('chroot', public_path())
                 ->output();
 
-            Mail::to($email)->send(new ConsolidatedInvoiceMail($invoice, $customer, $pdfData));
+            Mail::to($recipients)->send(new ConsolidatedInvoiceMail($invoice, $customer, $pdfData));
 
             $this->logInvoiceEmail($invoice->id, $email, InvoiceEmailLog::STATUS_SENT);
 
             return response()->json([
                 'success' => true,
-                'message' => 'Invoice emailed to ' . $email,
+                'message' => 'Invoice emailed to ' . implode(', ', $recipients),
             ]);
 
         } catch (\Throwable $e) {

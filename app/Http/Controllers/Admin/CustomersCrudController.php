@@ -72,7 +72,7 @@ class CustomersCrudController extends CrudController
     {
         return [
             'name' => 'required|string',
-            'email' => 'required|email|unique:customers,email',
+            'email' => ['required', new \App\Rules\EmailList, 'unique:customers,email'],
             'phone' => 'required|string',
             'address' => 'required|string',
             'city' => 'required|string',
@@ -232,7 +232,7 @@ class CustomersCrudController extends CrudController
         // so everything else is optional and whatever is provided gets saved.
         $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'nullable|email|max:255|unique:customers,email,' . $id,
+            'email' => ['nullable', new \App\Rules\EmailList, 'max:255', 'unique:customers,email,' . $id],
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
             'city' => 'nullable|string|max:100',
@@ -251,7 +251,7 @@ class CustomersCrudController extends CrudController
             // address, city and postal_code are NOT NULL columns, so a blank is stored as ''.
             $customer->update([
                 'name' => trim($request->name),
-                'email' => filled($request->email) ? trim($request->email) : null,
+                'email' => Customer::normalizeEmails($request->email),
                 'phone' => filled($request->phone) ? trim($request->phone) : null,
                 'address' => trim((string) $request->address),
                 'city' => trim((string) $request->city),

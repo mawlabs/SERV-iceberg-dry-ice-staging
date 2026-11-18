@@ -158,7 +158,7 @@
                                             onclick="sendInvoiceEmail(this)"
                                             data-url="{{ route('consolidated.invoice.email', $invoice->id) }}"
                                             data-label="{{ $label }}"
-                                            data-email="{{ $invoice->customer->email ?? '' }}">
+                                            data-email="{{ $invoice->customer ? implode(', ', $invoice->customer->emailAddresses()) : '' }}">
                                         <i class="la la-envelope"></i>
                                     </button>
                                     <button type="button" class="btn btn-secondary" title="View send history"
