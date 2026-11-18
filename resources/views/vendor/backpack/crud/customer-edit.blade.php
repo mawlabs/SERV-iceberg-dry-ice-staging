@@ -130,10 +130,10 @@
                         </div>
 
                         <div class="mt-4">
-                            <button class="btn-primary btn-submission btn" type="submit">Update</button>
-                            <button type="button" class="btn btn-secondary btn-submission mx-2" onclick="window.location.href='/admin/customers'">
+                            <button class="btn-primary btn-submission save-customer-btn btn" type="submit">Update</button>
+                            <a href="/admin/customers" class="btn btn-secondary btn-submission mx-2">
                                 Close
-                            </button>
+                            </a>
                             <button type="button" class="btn btn-danger btn-submission float-end" onclick="confirmDelete()">
                                 Delete Customer
                             </button>
@@ -160,44 +160,45 @@
                             <div class="alert alert-danger">{{ session('error') }}</div>
                         @endif
 
-                        <form method="POST" action="{{ route('customer-pricing.update', $entry->id) }}" id="pricing_form">
-                            @csrf
+                        {{-- These fields belong to the customer form above (form="customer_form"), so one Save covers everything. --}}
+                        <div id="pricing_fields">
+                            <input type="hidden" name="pricing_form" value="1" form="customer_form">
                             <div class="row">
                                 <div class="form-group col-md-3">
                                     <label for="pricing_ice_price">Ice price <small class="text-muted">$ per lb, pellets and blocks</small></label>
-                                    <input type="number" step="0.001" min="0" class="form-control" id="pricing_ice_price" name="ice_price" value="{{ $pricing->ice_price ?? 0 }}">
+                                    <input type="number" step="0.001" min="0" class="form-control" id="pricing_ice_price" name="ice_price" form="customer_form" value="{{ $pricing->ice_price ?? 0 }}">
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="pricing_hazmat_fee">Hazmat fee</label>
-                                    <input type="number" step="0.001" min="0" class="form-control" id="pricing_hazmat_fee" name="hazmat_fee" value="{{ $pricing->hazmat_fee ?? 0 }}">
+                                    <input type="number" step="0.001" min="0" class="form-control" id="pricing_hazmat_fee" name="hazmat_fee" form="customer_form" value="{{ $pricing->hazmat_fee ?? 0 }}">
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="pricing_delivery_mode">Delivery</label>
-                                    <select class="form-control" id="pricing_delivery_mode" name="delivery_mode">
+                                    <select class="form-control" id="pricing_delivery_mode" name="delivery_mode" form="customer_form">
                                         <option value="novex" @selected($deliveryMode === 'novex')>Novex rate</option>
                                         <option value="fixed" @selected($deliveryMode === 'fixed')>Fixed rate</option>
                                         <option value="none" @selected($deliveryMode === 'none')>No delivery</option>
                                     </select>
-                                    <input type="number" step="0.001" min="0.001" class="form-control mt-1" id="pricing_delivery_fee" name="delivery_fee"
+                                    <input type="number" step="0.001" min="0.001" class="form-control mt-1" id="pricing_delivery_fee" name="delivery_fee" form="customer_form"
                                            placeholder="Amount" value="{{ $deliveryMode === 'fixed' ? ($pricing->delivery_fee ?? '') : '' }}"
                                            @if($deliveryMode !== 'fixed') style="display:none" disabled @endif>
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="pricing_pickup_fee">Pickup fee</label>
-                                    <input type="number" step="0.001" min="0" class="form-control" id="pricing_pickup_fee" name="pickup_fee" value="{{ $pricing->pickup_fee ?? 0 }}">
+                                    <input type="number" step="0.001" min="0" class="form-control" id="pricing_pickup_fee" name="pickup_fee" form="customer_form" value="{{ $pricing->pickup_fee ?? 0 }}">
                                 </div>
                                 <div class="form-group col-md-3 mt-3">
                                     <label for="pricing_other_charges">Other charges</label>
-                                    <input type="number" step="0.001" min="0" class="form-control" id="pricing_other_charges" name="other_charges" value="{{ $pricing->other_charges ?? 0 }}">
+                                    <input type="number" step="0.001" min="0" class="form-control" id="pricing_other_charges" name="other_charges" form="customer_form" value="{{ $pricing->other_charges ?? 0 }}">
                                 </div>
                             </div>
                             <div class="mt-3 mb-3">
-                                <button type="submit" class="btn btn-primary">Save Pricing</button>
+                                <small class="text-muted">Saved together with the customer details by the Update button.</small>
                                 @if(!$pricing)
                                     <small class="text-muted ms-2">No custom pricing yet: product default prices and the Novex delivery rate apply.</small>
                                 @endif
                             </div>
-                        </form>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -316,6 +317,15 @@
     </div>
 
     {{-- Add/Edit Address Modal --}}
+    {{-- Appears as soon as something on the page is changed and not yet saved --}}
+    <div id="unsaved-bar" style="display:none; position:fixed; left:0; right:0; bottom:0; z-index:1030; background:#fff; border-top:3px solid #f59e0b; box-shadow:0 -4px 12px rgba(0,0,0,.15); padding:12px 24px; align-items:center; justify-content:space-between;">
+        <strong><i class="la la-exclamation-triangle text-warning"></i> You have unsaved changes</strong>
+        <span>
+            <button type="button" class="btn btn-outline-secondary me-2" id="unsaved-discard-btn">Discard</button>
+            <button type="button" class="btn btn-primary save-customer-btn">Save changes</button>
+        </span>
+    </div>
+
     <div class="modal fade" id="addressModal" tabindex="1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -504,6 +514,7 @@
 
     <script>
         const customerId = {{ $entry->id }};
+        let savedOrSubmitting = false;
         let currentAddressId = null;
         let addressModal;
 
@@ -511,7 +522,7 @@
             addressModal = new bootstrap.Modal(document.getElementById('addressModal'));
 
             // Customer form submission with validation
-            document.querySelector(".btn-submission").addEventListener("click", async function (e) {
+            async function saveCustomer(e) {
                 e.preventDefault();
 
                 if (!document.getElementById("name").value.trim()) {
@@ -542,8 +553,61 @@
                 //         confirmButtonColor: '#d33',
                 //     });
                 // } else {
+                    savedOrSubmitting = true;
                     document.querySelector("#customer_form").submit();
                 // }
+            }
+            document.querySelectorAll(".save-customer-btn").forEach(btn => btn.addEventListener("click", saveCustomer));
+            window.saveCustomer = saveCustomer;
+
+            // ---- Unsaved changes: warn before leaving the page ----
+            const customerForm = document.getElementById('customer_form');
+            const snapshot = () => JSON.stringify([...new FormData(customerForm).entries()].filter(([k]) => k !== '_token'));
+            const initial = snapshot();
+            const bar = document.getElementById('unsaved-bar');
+            const isDirty = () => !savedOrSubmitting && snapshot() !== initial;
+            const refreshBar = () => { bar.style.display = isDirty() ? 'flex' : 'none'; };
+            customerForm.addEventListener('input', refreshBar);
+            customerForm.addEventListener('change', refreshBar);
+            document.getElementById('pricing_fields').addEventListener('input', refreshBar);
+            document.getElementById('pricing_fields').addEventListener('change', refreshBar);
+
+            // The browser's own prompt covers closing the tab, reload and back.
+            window.addEventListener('beforeunload', function (e) {
+                if (isDirty()) { e.preventDefault(); e.returnValue = ''; }
+            });
+
+            // Links inside the page (sidebar, Close, Back) get Save / Discard / Cancel.
+            document.addEventListener('click', function (e) {
+                const link = e.target.closest('a[href]');
+                if (!link || !isDirty()) return;
+                const href = link.getAttribute('href');
+                if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.target === '_blank' || link.hasAttribute('download') || link.hasAttribute('data-bs-toggle')) return;
+                e.preventDefault();
+                Swal.fire({
+                    title: 'Unsaved changes',
+                    text: 'You have changes to this customer that are not saved.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    showDenyButton: true,
+                    confirmButtonText: 'Save changes',
+                    denyButtonText: 'Discard changes',
+                    cancelButtonText: 'Keep editing',
+                    confirmButtonColor: '#2563eb',
+                    denyButtonColor: '#e3342f',
+                }).then(result => {
+                    if (result.isConfirmed) {
+                        saveCustomer(new Event('click'));
+                    } else if (result.isDenied) {
+                        savedOrSubmitting = true;
+                        window.location.href = link.href;
+                    }
+                });
+            }, true);
+
+            document.getElementById('unsaved-discard-btn').addEventListener('click', function () {
+                savedOrSubmitting = true;
+                window.location.reload();
             });
         });
 

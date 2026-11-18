@@ -242,7 +242,7 @@ class CustomersCrudController extends CrudController
             'province' => 'nullable|in:BC,AB',
             'supply_location_id' => 'nullable|exists:' . (new SupplyLocation)->getTable() . ',id',
             'attention' => 'nullable|string|max:255',
-        ]);
+        ] + self::PRICING_RULES);
 
         try {
             DB::beginTransaction();
@@ -291,6 +291,15 @@ class CustomersCrudController extends CrudController
                     'is_default' => 1,
                     'is_active' => 1,
                 ]);
+            }
+
+            // The pricing section sits on the same page and is saved by the same button.
+            if ($request->boolean('pricing_form')) {
+                $pricingResult = $this->storePricing((int) $id, $request->only(array_keys(self::PRICING_RULES)));
+                if (!$pricingResult['ok']) {
+                    DB::rollBack();
+                    return back()->withInput()->with('customer_error', $pricingResult['message']);
+                }
             }
 
             DB::commit();
@@ -581,18 +590,29 @@ class CustomersCrudController extends CrudController
         return view('vendor.backpack.crud.customer-pricing', compact('customers'));
     }
 
+    private const PRICING_RULES = [
+        'ice_price' => 'nullable|numeric|min:0',
+        // 'box_price' => 'nullable|numeric|min:0', // one ice_price now applies to all formats
+        'hazmat_fee' => 'nullable|numeric|min:0',
+        'delivery_fee' => 'nullable|numeric|min:0',
+        'delivery_mode' => 'nullable|in:novex,fixed,none',
+        'pickup_fee' => 'nullable|numeric|min:0',
+        'other_charges' => 'nullable|numeric|min:0',
+    ];
+
     public function customerPricingUpdate(Request $request, $customerId)
     {
-        $validated = $request->validate([
-            'ice_price' => 'nullable|numeric|min:0',
-            // 'box_price' => 'nullable|numeric|min:0', // one ice_price now applies to all formats
-            'hazmat_fee' => 'nullable|numeric|min:0',
-            'delivery_fee' => 'nullable|numeric|min:0',
-            'delivery_mode' => 'nullable|in:novex,fixed,none',
-            'pickup_fee' => 'nullable|numeric|min:0',
-            'other_charges' => 'nullable|numeric|min:0',
-        ]);
+        $result = $this->storePricing((int) $customerId, $request->validate(self::PRICING_RULES));
 
+        return back()->with($result['ok'] ? 'success' : 'error', $result['message']);
+    }
+
+    /**
+     * Save a customer's pricing from already validated input. Shared by the Customer Pricing
+     * grid and the customer page's single Save. Returns ['ok' => bool, 'message' => string].
+     */
+    private function storePricing(int $customerId, array $validated): array
+    {
         $icePrice = (float)($validated['ice_price'] ?? 0);
         // $boxPrice = (float)($validated['box_price'] ?? 0);
         $hazmatFee = (float)($validated['hazmat_fee'] ?? 0);
@@ -606,10 +626,7 @@ class CustomersCrudController extends CrudController
             : 0.0;
 
         if ($deliveryMode === CustomerPricing::DELIVERY_FIXED && $deliveryFee <= 0) {
-            return back()->with(
-                'error',
-                'Enter a delivery amount for Fixed delivery, or choose Novex rate / No delivery.'
-            );
+            return ['ok' => false, 'message' => 'Enter a delivery amount for Fixed delivery, or choose Novex rate / No delivery.'];
         }
 
         $total =
@@ -633,10 +650,7 @@ class CustomersCrudController extends CrudController
                 $pricing->delete();
             }
 
-            return back()->with(
-                'success',
-                'Pricing cleared successfully.'
-            );
+            return ['ok' => true, 'message' => 'Pricing cleared successfully.'];
         }
 
         CustomerPricing::updateOrCreate(
@@ -654,10 +668,7 @@ class CustomersCrudController extends CrudController
             ]
         );
 
-        return back()->with(
-            'success',
-            'Customer pricing updated successfully.'
-        );
+        return ['ok' => true, 'message' => 'Customer pricing updated successfully.'];
     }
 
 }
