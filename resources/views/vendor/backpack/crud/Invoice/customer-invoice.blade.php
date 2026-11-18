@@ -32,11 +32,11 @@
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">Start Date <span class="text-danger">*</span></label>
-                        <input type="date" id="gen-start-date" class="form-control">
+                        <input type="date" id="gen-start-date" class="form-control" value="{{ request('start') }}">
                     </div>
                     <div class="col-md-3">
                         <label class="form-label">End Date <span class="text-danger">*</span></label>
-                        <input type="date" id="gen-end-date" class="form-control">
+                        <input type="date" id="gen-end-date" class="form-control" value="{{ request('end') }}">
                     </div>
                     <div class="col-md-2">
                         <button id="build-draft-btn" class="btn btn-add w-100">
@@ -760,7 +760,9 @@
                             invoice_id: currentDraftId,
                             notes: document.getElementById('invoice-notes').value
                         }).then(data => {
-                            if (data.success) {
+                            if (data.success && data.customer_url) {
+                                window.location.href = data.customer_url;
+                            } else if (data.success) {
                                 document.getElementById('result-title').innerHTML = 'Invoice <span id="result-invoice-number">#' + data.invoice_number + '</span> updated successfully';
                                 document.getElementById('result-pdf-link').href = data.pdf_url;
                                 draftCard.style.display = 'none';
@@ -787,7 +789,9 @@
                         invoice_date: document.getElementById('invoice-date').value,
                         notes: document.getElementById('invoice-notes').value
                     }).then(data => {
-                        if (data.success) {
+                        if (data.success && data.customer_url) {
+                            window.location.href = data.customer_url;
+                        } else if (data.success) {
                             document.getElementById('result-invoice-number').textContent = '#' + data.invoice_id;
                             document.getElementById('result-pdf-link').href = data.pdf_url;
                             draftCard.style.display = 'none';

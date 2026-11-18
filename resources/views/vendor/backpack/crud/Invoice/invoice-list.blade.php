@@ -140,7 +140,7 @@
                                 @endif
                             </td>
                             <td class="small">
-                                {{ $invoice->last_emailed_at ? \Carbon\Carbon::parse($invoice->last_emailed_at)->format('Y-m-d H:i') : ($isDraft ? '' : 'Never') }}
+                                @include('vendor.backpack.crud.partials.invoice-last-emailed', ['invoice' => $invoice])
                             </td>
                             <td class="text-end text-nowrap invoice-actions">
                                 <button type="button" class="btn btn-primary view-invoice-btn" title="View invoice"

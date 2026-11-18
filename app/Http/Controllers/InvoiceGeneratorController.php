@@ -67,11 +67,7 @@ class InvoiceGeneratorController extends Controller
         $query = Invoice::query()
             ->whereNotNull('customer_id')
             ->whereNull('invoiceable_type') // account-holder invoices, not online checkout ones
-            ->addSelect(['invoices.*', 'last_emailed_at' => InvoiceEmailLog::select('created_at')
-                ->whereColumn('invoice_id', 'invoices.id')
-                ->where('status', InvoiceEmailLog::STATUS_SENT)
-                ->latest()->limit(1)])
-            ->with('customer');
+            ->with(['customer', 'emailLogs']);
 
         match ($status) {
             'drafts'      => $query->draft(),
@@ -148,45 +144,17 @@ class InvoiceGeneratorController extends Controller
         // opt in to include them, accepting that an order may then appear on two invoices.
         $includeInvoiced = $request->boolean('include_invoiced');
 
-        $claimedOrderIds = $includeInvoiced ? [] : InvoiceOrders::where('invoiceable_type', Order::class)
-            ->pluck('invoiceable_id')->all();
-        $claimedRecurringIds = $includeInvoiced ? [] : InvoiceOrders::where('invoiceable_type', RecurringOrder::class)
-            ->pluck('invoiceable_id')->all();
-
         // ---- One-time orders ----
-        $orders = Order::where('customer_id', $customerId)
-            ->where('origin', 'manual')
-            ->whereIn('status', ['valid', 'completed'])
-            ->when(!$includeInvoiced, function ($q) {
-                $q->where(function ($q) {
-                    $q->whereNull('payment_status')->orWhere('payment_status', 'unpaid');
-                })->whereNull('invoice_id');
-            })
-            ->whereNotIn('id', $claimedOrderIds)
-            // A recurring parent that also has an occurrence on its own date would be billed twice.
-            ->where(function ($q) {
-                $q->where('recurring', '!=', Order::RECURRING)
-                    ->orWhereNotExists(function ($sub) {
-                        $sub->select(DB::raw(1))->from('recurring_orders')
-                            ->whereColumn('recurring_orders.order_id', 'orders.id')
-                            ->whereRaw('DATE(recurring_orders.scheduled_delivery_date) = DATE(orders.delivery_date)')
-                            ->where('recurring_orders.status', '!=', RecurringOrder::CANCELLED);
-                    });
-            })
+        $orders = $this->invoiceableOrdersQuery($includeInvoiced)
+            ->where('customer_id', $customerId)
             ->whereBetween('delivery_date', [$startDate, $endDate . ' 23:59:59'])
             ->with(['items.product'])
             ->get();
 
         // ---- Recurring orders ----
-        $recurringOrders = RecurringOrder::whereIn('status', ['open', 'completed'])
-            ->when(!$includeInvoiced, fn ($q) => $q->whereNull('recurring_payment_status')->whereNull('invoice_id'))
-            ->whereNotIn('id', $claimedRecurringIds)
+        $recurringOrders = $this->invoiceableRecurringQuery($includeInvoiced)
             ->whereBetween('scheduled_delivery_date', [$startDate, $endDate])
-            ->whereHas('order', function ($q) use ($customerId) {
-                // Billing follows each delivery's own status: a discontinued series still owes
-                // for the deliveries made before it was cancelled.
-                $q->where('customer_id', $customerId)->where('origin', 'manual');
-            })
+            ->whereHas('order', fn ($q) => $q->where('customer_id', $customerId))
             ->with(['order.items.product'])
             ->get();
 
@@ -203,6 +171,121 @@ class InvoiceGeneratorController extends Controller
             'success'               => true,
             'draft'                 => $this->serializeDraft($invoice->fresh()),
             'using_default_pricing' => $usingDefaultPricing,
+        ]);
+    }
+
+    /**
+     * Account-holder one-time orders that can go on an invoice. Shared by the invoice builder
+     * and the "not yet invoiced" list so the two can never disagree. Orders on any invoice
+     * (draft or finalized) or marked paid are left out unless $includeInvoiced is set.
+     */
+    private function invoiceableOrdersQuery(bool $includeInvoiced)
+    {
+        $claimedIds = $includeInvoiced ? [] : InvoiceOrders::where('invoiceable_type', Order::class)
+            ->pluck('invoiceable_id')->all();
+
+        return Order::where('origin', 'manual')
+            ->whereIn('status', ['valid', 'completed'])
+            ->when(!$includeInvoiced, function ($q) {
+                $q->where(function ($q) {
+                    $q->whereNull('payment_status')->orWhere('payment_status', 'unpaid');
+                })->whereNull('invoice_id');
+            })
+            ->whereNotIn('id', $claimedIds)
+            // A recurring parent that also has an occurrence on its own date would be billed twice.
+            ->where(function ($q) {
+                $q->where('recurring', '!=', Order::RECURRING)
+                    ->orWhereNotExists(function ($sub) {
+                        $sub->select(DB::raw(1))->from('recurring_orders')
+                            ->whereColumn('recurring_orders.order_id', 'orders.id')
+                            ->whereRaw('DATE(recurring_orders.scheduled_delivery_date) = DATE(orders.delivery_date)')
+                            ->where('recurring_orders.status', '!=', RecurringOrder::CANCELLED);
+                    });
+            });
+    }
+
+    /**
+     * Deliveries of standing orders that can go on an invoice. Billing follows each delivery's
+     * own status: a discontinued series still owes for the deliveries made before it ended.
+     */
+    private function invoiceableRecurringQuery(bool $includeInvoiced)
+    {
+        $claimedIds = $includeInvoiced ? [] : InvoiceOrders::where('invoiceable_type', RecurringOrder::class)
+            ->pluck('invoiceable_id')->all();
+
+        return RecurringOrder::whereIn('status', ['open', 'completed'])
+            ->when(!$includeInvoiced, fn ($q) => $q->whereNull('recurring_payment_status')->whereNull('invoice_id'))
+            ->whereNotIn('id', $claimedIds)
+            ->whereHas('order', fn ($q) => $q->where('origin', 'manual')->whereNotNull('customer_id'));
+    }
+
+    /**
+     * Deliveries that are not on any invoice yet (nor marked paid), across all customers or one,
+     * up to a date (today by default). Grouped by customer, each with a link to invoice them.
+     */
+    public function uninvoiced(Request $request)
+    {
+        $to         = $request->input('to') ?: Carbon::today()->toDateString();
+        $from       = $request->input('from');
+        $customerId = $request->input('customer_id');
+
+        $summarise = fn ($order) => $order->items->map(
+            fn ($i) => rtrim(rtrim(number_format((float) $i->amount_of_items, 2, '.', ''), '0'), '.') . ' ' . ($i->product->product_name ?? 'item')
+        )->implode(', ');
+
+        $orders = $this->invoiceableOrdersQuery(false)
+            ->whereNotNull('customer_id')
+            ->when($customerId, fn ($q) => $q->where('customer_id', $customerId))
+            ->when($from, fn ($q) => $q->whereDate('delivery_date', '>=', $from))
+            ->whereDate('delivery_date', '<=', $to)
+            ->with(['items.product', 'customer'])
+            ->get()
+            ->map(fn (Order $o) => [
+                'customer_id' => $o->customer_id,
+                'customer'    => $o->customer->name ?? ('Customer #' . $o->customer_id),
+                'date'        => Carbon::parse($o->delivery_date),
+                'type'        => $o->recurring === Order::RECURRING ? 'Standing' : 'One-time',
+                'summary'     => $summarise($o),
+                'method'      => $o->pickup_delivery,
+                'po'          => $o->po,
+                'status'      => $o->status,
+            ]);
+
+        $deliveries = $this->invoiceableRecurringQuery(false)
+            ->when($customerId, fn ($q) => $q->whereHas('order', fn ($o) => $o->where('customer_id', $customerId)))
+            ->when($from, fn ($q) => $q->whereDate('scheduled_delivery_date', '>=', $from))
+            ->whereDate('scheduled_delivery_date', '<=', $to)
+            ->with(['order.items.product', 'order.customer'])
+            ->get()
+            ->map(fn (RecurringOrder $r) => [
+                'customer_id' => $r->order->customer_id,
+                'customer'    => $r->order->customer->name ?? ('Customer #' . $r->order->customer_id),
+                'date'        => Carbon::parse($r->scheduled_delivery_date)->setTimeFrom(Carbon::parse($r->order->delivery_date)),
+                'type'        => 'Standing',
+                'summary'     => $summarise($r->order),
+                'method'      => $r->order->pickup_delivery,
+                'po'          => $r->order->po,
+                'status'      => $r->status,
+            ]);
+
+        $groups = $orders->concat($deliveries)
+            ->sortBy(fn ($row) => $row['date']->timestamp)
+            ->groupBy('customer_id')
+            ->map(fn ($rows) => [
+                'customer_id' => $rows->first()['customer_id'],
+                'customer'    => $rows->first()['customer'],
+                'rows'        => $rows->values(),
+                'first'       => $rows->min(fn ($r) => $r['date']->timestamp),
+                'last'        => $rows->max(fn ($r) => $r['date']->timestamp),
+            ])
+            ->sortBy(fn ($g) => strtolower($g['customer']))
+            ->values();
+
+        return view('vendor.backpack.crud.Invoice.uninvoiced', [
+            'groups'    => $groups,
+            'total'     => $groups->sum(fn ($g) => $g['rows']->count()),
+            'customers' => Customer::orderBy('name')->get(['id', 'name']),
+            'filters'   => ['customer_id' => $customerId, 'from' => $from, 'to' => $to],
         ]);
     }
 
@@ -585,11 +668,22 @@ class InvoiceGeneratorController extends Controller
             }
         });
 
+        \Alert::success('Invoice #' . $invoice->invoice_number . ' generated. You can email it from the list below.')->flash();
+
         return response()->json([
-            'success'    => true,
-            'invoice_id' => $invoice->id,
-            'pdf_url'    => route('admin.invoice-generator.pdf', $invoice->id),
+            'success'      => true,
+            'invoice_id'   => $invoice->id,
+            'pdf_url'      => route('admin.invoice-generator.pdf', $invoice->id),
+            'customer_url' => $this->customerInvoicesUrl($invoice),
         ]);
+    }
+
+    /** The customer page, scrolled to their invoices, where the invoice can be viewed and emailed. */
+    private function customerInvoicesUrl(Invoice $invoice): ?string
+    {
+        return $invoice->customer_id
+            ? route('customer.view', $invoice->customer_id) . '#invoices-section'
+            : null;
     }
 
     /**
@@ -655,12 +749,15 @@ class InvoiceGeneratorController extends Controller
             'new_total'      => (float) $invoice->total_amount,
         ]);
 
+        \Alert::success('Invoice #' . $invoice->invoice_number . ' updated.')->flash();
+
         return response()->json([
             'success'        => true,
             'invoice_id'     => $invoice->id,
             'invoice_number' => $invoice->invoice_number,
             'total'          => (float) $invoice->total_amount,
             'pdf_url'        => route('admin.invoice-generator.pdf', $invoice->id),
+            'customer_url'   => $this->customerInvoicesUrl($invoice),
         ]);
     }
 

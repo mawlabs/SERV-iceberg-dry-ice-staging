@@ -23,6 +23,7 @@
                 <th>Invoice date</th>
                 <th>Period</th>
                 <th class="text-end">Total</th>
+                <th>Emailed</th>
                 @if($showPaidOn)
                     <th>Paid on</th>
                 @endif
@@ -40,6 +41,7 @@
                         @endif
                     </td>
                     <td class="text-end">${{ number_format($invoice->total_amount, 2) }}</td>
+                    <td class="small">@include('vendor.backpack.crud.partials.invoice-last-emailed', ['invoice' => $invoice])</td>
                     @if($showPaidOn)
                         <td>{{ $fmtDate($invoice->paid_at) }}</td>
                     @endif
