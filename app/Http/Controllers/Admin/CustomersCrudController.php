@@ -120,7 +120,8 @@ class CustomersCrudController extends CrudController
     private function invoiceOverview(Customer $customer): array
     {
         $invoices = $customer->invoices
-            ->sortByDesc(fn (Invoice $i) => sprintf('%s-%08d', $i->invoice_date ? Carbon::parse($i->invoice_date)->format('Ymd') : '00000000', $i->id))
+            // Highest invoice number first (it is stored as text, so compare as a number); drafts last.
+            ->sortByDesc(fn (Invoice $i) => sprintf('%d-%012d-%08d', $i->invoice_number === null ? 0 : 1, (int) $i->invoice_number, $i->id))
             ->values();
 
         $drafts      = $invoices->filter(fn (Invoice $i) => $i->status === Invoice::STATUS_DRAFT)->values();

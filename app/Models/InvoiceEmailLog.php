@@ -17,6 +17,12 @@ class InvoiceEmailLog extends Model
         'error_message',
     ];
 
+    /** Pacific time (PST in winter, PDT in summer), e.g. "2026-11-12 06:30 PST". Stored times are UTC. */
+    public function pacificTime(): string
+    {
+        return $this->created_at->copy()->timezone('America/Vancouver')->format('Y-m-d H:i T');
+    }
+
     public function invoice()
     {
         return $this->belongsTo(Invoice::class);

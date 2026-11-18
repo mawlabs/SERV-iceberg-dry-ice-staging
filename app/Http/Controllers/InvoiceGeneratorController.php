@@ -99,7 +99,12 @@ class InvoiceGeneratorController extends Controller
             'outstanding' => (float) (clone $query)->whereIn('payment_status', [Invoice::PENDING, Invoice::FAILED])->sum('total_amount'),
         ];
 
-        $invoices = $query->orderByDesc('invoice_date')->orderByDesc('id')->paginate(100)->withQueryString();
+        // invoice_number is stored as text, so sort it as a number (9999 comes before 11000). Drafts have no number and go last.
+        $invoices = $query
+            ->orderByRaw("CASE WHEN invoices.invoice_number IS NULL THEN 1 ELSE 0 END")
+            ->orderByRaw("CAST(invoices.invoice_number AS UNSIGNED) DESC")
+            ->orderByDesc('invoices.id')
+            ->paginate(100)->withQueryString();
 
         return view('vendor.backpack.crud.Invoice.invoice-list', [
             'invoices'  => $invoices,
@@ -976,7 +981,7 @@ class InvoiceGeneratorController extends Controller
             'status'     => $log->status,
             'error'      => $log->error_message,
             'sent_by'    => $log->sender->name ?? null,
-            'created_at' => $log->created_at->format('Y-m-d H:i'),
+            'created_at' => $log->pacificTime(),
         ]);
 
         return response()->json([

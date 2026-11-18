@@ -8,11 +8,11 @@
 @if($isDraftInvoice)
     {{-- drafts are never emailed --}}
 @elseif($lastSent)
-    <span class="text-success">Sent {{ $lastSent->created_at->format('Y-m-d H:i') }}</span>
+    <span class="text-success">Sent {{ $lastSent->pacificTime() }}</span>
     <div class="text-muted">{{ $lastSent->sent_to }}</div>
 @else
     <span class="text-muted">Never sent</span>
 @endif
 @if(!$isDraftInvoice && $lastFailed)
-    <div class="text-danger">Last attempt failed {{ $lastFailed->created_at->format('Y-m-d H:i') }}</div>
+    <div class="text-danger">Last attempt failed {{ $lastFailed->pacificTime() }}</div>
 @endif
