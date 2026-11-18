@@ -70,7 +70,7 @@
         @forelse($todayOrders as $order)
             <tr>
                 <td>
-                    <strong>{{ $order->customer->name }}</strong><br>
+                    <strong>{{ $order->customer->internal_name }}</strong><br>
                 </td>
                 <td>
                     <ul>
@@ -100,7 +100,7 @@
             @foreach($todayRecurringOrders as $order)
                 <tr>
                     <td>
-                        <strong>{{ $order->order?->customer?->name }}</strong><br>
+                        <strong>{{ $order->order?->customer?->internal_name }}</strong><br>
                     </td>
                     <td>
                         <ul>
@@ -125,7 +125,7 @@
             @foreach($nextRecurringOrders as $order)
                 <tr>
                     <td>
-                        <strong>{{ $order->order?->customer?->name }}</strong><br>
+                        <strong>{{ $order->order?->customer?->internal_name }}</strong><br>
                     </td>
                     <td>
                         <ul>

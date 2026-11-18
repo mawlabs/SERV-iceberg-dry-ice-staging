@@ -48,6 +48,12 @@
                             </div>
 
                             <div class="form-group col-md-4">
+                                <label for="alias">Alias <small class="text-muted">internal name for delivery and scheduling emails; invoices keep the name</small></label>
+                                <input type="text" class="form-control" id="alias" name="alias" maxlength="255"
+                                       value="{{ old('alias', $entry->alias ?? '') }}" placeholder="e.g. Tamaru Vancouver">
+                            </div>
+
+                            <div class="form-group col-md-4">
                                 <label for="email">Email <small class="text-muted">separate several with commas; invoices go to all</small></label>
                                 <input type="text" class="form-control" id="email" name="email"
                                        value="{{ old('email', $entry->email ?? '') }}" placeholder="name@company.com, other@company.com">

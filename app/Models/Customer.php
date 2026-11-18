@@ -18,6 +18,7 @@ class Customer extends Authenticatable
 
   protected $fillable = [
     'name',
+    'alias',
     'email',
     'password',
     'phone',
@@ -30,6 +31,12 @@ class Customer extends Authenticatable
   ];
 
     protected $hidden = ['password'];
+
+    /** The name used internally (delivery and scheduling emails, admin screens): the alias if set, else the name. */
+    public function getInternalNameAttribute(): string
+    {
+        return filled($this->alias) ? $this->alias : (string) $this->name;
+    }
 
     /**
      * Split a stored email field into its separate addresses. A customer's email field can

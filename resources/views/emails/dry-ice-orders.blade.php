@@ -105,7 +105,7 @@
                 <h4>Order #{{ $index + 1 }}</h4>
                 <div class="order-details">
                     <div class="order-detail">
-                        <strong>Customer:</strong> {{ $order->customer_name }}
+                        <strong>Customer:</strong> {{ $order->customer?->internal_name ?? $order->customer_name }}
                     </div>
                     <div class="order-detail">
                         <strong>Quantity:</strong> {{ $order->amount_of_ice }} <span>lbs</span>
