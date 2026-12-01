@@ -35,4 +35,26 @@ return [
         ],
     ],
 
+    'google' => [
+        'api_key' => env('GOOGLE_API_KEY'),
+        'address_api_key' => env('ADDRESS_API_KEY'),
+    ],
+
+    'novex' => [
+        'api_url' => env('NOVEX_API_URL'),
+        'push_url' => env('NOVEX_API_PUSH_URL'),
+        'auth_key' => env('NOVEX_AUTH_KEY'),
+    ],
+
+    'exact' => [
+        'login' => env('EXACT_LOGIN_ID'),
+        'transaction_key' => env('EXACT_TRANSACTION_KEY'),
+        'payment_url' => env('EXACT_PAYMENT_URL'),
+        // Secret from the Exact payment page settings; used to verify x_MD5_Hash on the payment callback.
+        'response_key' => env('EXACT_RESPONSE_KEY'),
+    ],
+
+    'http_verify' => env('APP_ENV') !== 'local',
+
+
 ];

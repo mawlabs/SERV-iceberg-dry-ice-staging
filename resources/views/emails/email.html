@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title> Order Invoice </title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="viewport" content="width=device-width; initial-scale=1.0;" />
+<style type="text/css">
+    @import url(https://fonts.googleapis.com/css?family=Inter:400,600,700);
+    body { margin: 0; padding: 0; background: #e1e1e1; }
+    div, p, a, li, td { -webkit-text-size-adjust: none; }
+    .ReadMsgBody { width: 100%; background-color: #ffffff; }
+    .ExternalClass { width: 100%; background-color: #ffffff; }
+    body { width: 100%; height: 100%; background-color: #e1e1e1; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html { width: 100%; }
+    p {margin-top: 0 !important; margin-right: 0 !important; margin-bottom: 0 !important; margin-left: 0 !important; }
+    .visibleMobile { display: none; }
+    .hiddenMobile { display: block; }
+
+    @media only screen and (max-width: 600px) {
+        body { width: auto !important; }
+        table[class=fullTable] { width: 96% !important; clear: both; }
+        table[class=fullPadding] { width: 85% !important; clear: both; }
+        table[class=col] { width: 45% !important; }
+        .erase { display: none; }
+    }
+
+    @media only screen and (max-width: 420px) {
+        table[class=fullTable] { width: 100% !important; clear: both; }
+        table[class=fullPadding] { width: 85% !important; clear: both; }
+        table[class=col] { width: 100% !important; clear: both; }
+        table[class=col] td { text-align: left !important; }
+        .erase { display: none; font-size: 0; max-height: 0; line-height: 0; padding: 0; }
+        .visibleMobile { display: block !important; }
+        .hiddenMobile { display: none !important; }
+    }
+</style>
+
+
+<!-- Header -->
+<table width="100%" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#e1e1e1">
+    <tr>
+        <td height="20"></td>
+    </tr>
+    <tr>
+        <td>
+            <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff" style="border-radius: 10px 10px 0 0;">
+                <tr class="hiddenMobile">
+                    <td height="40"></td>
+                </tr>
+                <tr class="visibleMobile">
+                    <td height="30"></td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <table width="80%" border="0" cellpadding="0" cellspacing="0" align="center" class="fullPadding">
+                            <tbody>
+                            <tr>
+                                <td>
+                                    <table width="480">
+                                        <tbody>
+                                        <tr>
+                                            <td align="left" style="width:55px;vertical-align: top;">
+                                                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTQiIGhlaWdodD0iNTQiIHZpZXdCb3g9IjAgMCA1NCA1NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CjxyZWN0IHdpZHRoPSI1NCIgaGVpZ2h0PSI1NCIgZmlsbD0idXJsKCNwYXR0ZXJuMF83Xzg1KSIvPgo8ZGVmcz4KPHBhdHRlcm4gaWQ9InBhdHRlcm4wXzdfODUiIHBhdHRlcm5Db250ZW50VW5pdHM9Im9iamVjdEJvdW5kaW5nQm94IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIj4KPHVzZSB4bGluazpocmVmPSIjaW1hZ2UwXzdfODUiIHRyYW5zZm9ybT0ic2NhbGUoMC4wMDI1KSIvPgo8L3BhdHRlcm4+CjxpbWFnZSBpZD0iaW1hZ2UwXzdfODUiIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiB4bGluazpocmVmPSJkYXRhOmltYWdlL2pwZWc7YmFzZTY0LC85ai80QUFRU2taSlJnQUJBUUFBQVFBQkFBRC80Z0tnU1VORFgxQlNUMFpKVEVVQUFRRUFBQUtRYkdOdGN3UXdBQUJ0Ym5SeVVrZENJRmhaV2lBSDRBQURBQjBBRUFBZkFBdGhZM053UVZCUVRBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQTl0WUFBUUFBQUFEVExXeGpiWE1BQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUF0a1pYTmpBQUFCQ0FBQUFEaGpjSEowQUFBQlFBQUFBRTUzZEhCMEFBQUJrQUFBQUJSamFHRmtBQUFCcEFBQUFDeHlXRmxhQUFBQjBBQUFBQlJpV0ZsYUFBQUI1QUFBQUJSbldGbGFBQUFCK0FBQUFCUnlWRkpEQUFBQ0RBQUFBQ0JuVkZKREFBQUNMQUFBQUNCaVZGSkRBQUFDVEFBQUFDQmphSEp0QUFBQ2JBQUFBQ1J0YkhWakFBQUFBQUFBQUFFQUFBQU1aVzVWVXdBQUFCd0FBQUFjQUhNQVVnQkhBRUlBSUFCaUFIVUFhUUJzQUhRQUxRQnBBRzRBQUcxc2RXTUFBQUFBQUFBQUFRQUFBQXhsYmxWVEFBQUFNZ0FBQUJ3QVRnQnZBQ0FBWXdCdkFIQUFlUUJ5QUdrQVp3Qm9BSFFBTEFBZ0FIVUFjd0JsQUNBQVpnQnlBR1VBWlFCc0FIa0FBQUFBV0ZsYUlBQUFBQUFBQVBiV0FBRUFBQUFBMHkxelpqTXlBQUFBQUFBQkRFb0FBQVhqLy8vektnQUFCNXNBQVAySC8vLzdvdi8vL2FNQUFBUFlBQURBbEZoWldpQUFBQUFBQUFCdmxBQUFPTzRBQUFPUVdGbGFJQUFBQUFBQUFDU2RBQUFQZ3dBQXRyNVlXVm9nQUFBQUFBQUFZcVVBQUxlUUFBQVkzbkJoY21FQUFBQUFBQU1BQUFBQ1ptWUFBUEtuQUFBTldRQUFFOUFBQUFwYmNHRnlZUUFBQUFBQUF3QUFBQUptWmdBQThxY0FBQTFaQUFBVDBBQUFDbHR3WVhKaEFBQUFBQUFEQUFBQUFtWm1BQUR5cHdBQURWa0FBQlBRQUFBS1cyTm9jbTBBQUFBQUFBTUFBQUFBbzljQUFGUjdBQUJNelFBQW1ab0FBQ1ptQUFBUFhQL2JBRU1BQlFNRUJBUURCUVFFQkFVRkJRWUhEQWdIQndjSER3c0xDUXdSRHhJU0VROFJFUk1XSEJjVEZCb1ZFUkVZSVJnYUhSMGZIeDhURnlJa0loNGtIQjRmSHYvYkFFTUJCUVVGQndZSERnZ0lEaDRVRVJRZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIaDRlSGg0ZUhoNGVIdi9DQUJFSUFaQUJrQU1CSWdBQ0VRRURFUUgveEFBYkFBRUFBUVVCQUFBQUFBQUFBQUFBQUFBQUF3SUVCUVlIQWYvRUFCb0JBUUFEQVFFQkFBQUFBQUFBQUFBQUFBQUJBZ01FQlFiLzJnQU1Bd0VBQWhBREVBQUFBZXlnQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFNYnE5TnQ1aTVSaE0rL3JtTjVvejZkN3ROUFYyMnRxaUw3amQ2R21uUzhseUpiSHVrbkNjM3B5OWNhTnRHbkRrUmZFQUFBQUFBQUFBQUFBQlRnZWY1ZGU5NlhyN245Z00rd0VnQUFBQUFQZkJzTzY4cGFjWGQ2dVE5QTZQSHp3MTVBQUFBQUFBQUFQRERSYkk4OXdGaHkrNEdQcEFIdnBUN0o2aUwyV3BFUHNwRVNWQ0x5WktEeTRwVEQ1TjRtSlY0bndBRzRkQzRia2R2TTdQN2g4djFlSDZKZ0FBQUFBQjQxQ3VrL002UE9QNk1LZEo3VWltcXV0RkYxNzEzVGg0MzdzMnYwM2pTKzF0RjdNSVV3aDhuOElFM2hCVGNVcGdwbnBXdDZiaWliUXE2VStCTXZUZVcxWDVlN05WMnJzK2Q5RnN3QUFBUERDeGF3NWpWUnhmU2hUcGUreUk4a1NSU21xdXBYWXNyZDgrOVg1M2ZZK2I3ZHRqaG5RZEw4bjI3TDJUM1BvaVRDSHlid2k4bEpnOG1wVEJUY1VSTnZUUFN0QkhjUnJXL2swYzNwQ2F1b2N0bHZ5OTA4eEdYN2ZtdlJNQUFBV3ZIczdxbko3d1kra3JTbzhrU1JuNVhWV3A1TDVuclpienpMcTBQcWZPY1hrekQwTTRlbmN4Mkhtdlo0N2Z0SThuMklFckxxaThtOElhWi9Fd1V6K0pnb25vaTBORTlDYmVpNGppMEVkeEd2YjBYRVU2VUJPUjdCdzdiOXZNNlVPdndnQVBOZXovSDgrdkVqaStsVmVTbzlrU1Jta1NLSy9hNXA1dkdtZE4zNExvZFhrMjJ1N1ZUWkRxTzcyMHhxMTVaYkROOUtaTzM4MzJMUHk5cFdzdkx5T0p0UExpTmFDbWVpTFFSM0VhMEZFOUVYdDQ3aU9MVzhkeEd2YlV6UlRwNTc0VDFyUDhBSCt2ZG56VlExNUFOWDVkbk1IeGZTUGZLOCt1cVJKRlBaUEpXZnNua2sxU0pKcGY5RDFYYStyeGcyNWRmejJHdGRJMlY1N25PTHRzM2IyaURYYzdiWWRXSzh1YWNPeTJvdXFVMmtWOUZGN0NPK2hyZXpvdUkybHZIY1J4ZUNPZU9MMjhkeEZGN2VPNGpYdC9LNkp1NnB5dllOT1BySTdmblBNVmxkQnB2b25wdy9VK3kwVEsxUzBTeG5YSjVKT2ZzdmtrMDlrOHVwejNMSjAxOTNnaE1SNm51R0IwaWpQNm5kMmJHZ2p4bXd2THZIV2lLd3o4bVBSclZPY3VxNllDOHROSzZjZWk2MW5yL0FBdnBFRzIyT0hicmNkeEZuMXdSWEVjWHQ0NTRvdkJGUEZHa0VWeERPbEFXN1BrZEYzdnUrVjg0L3dCWTRmbDN2Zkt1YjI1SmFKWXpybG9tWjFTVXl6U3FXbVdjNnM1aDl0MDVNM0hYcHZkNUc1aXNnVXdYSWd0NzhXbDJBQUVPR3orczNpN2w1amplcXZZci9oL1NjcHhsbHV1bmVYN050RmNRNTlVRWM4Y2FXOFZ4REY0SWJpSnBCNVZUT21iNjd3anVQVjRlRTVSMGJuT1hXbGpseTlDdWFPYU1wSktKWnpybW9rbWxjdEU4NXpiMXFtNTlIbVlqbm1WdlBTNGQ1SEpZQUFRa3ZzVW9QRDJpdTNoZ05WNmZqdDRzdGU2Q3F3Zk90MTVkMVY3ZnJ1c2RPNDkrZVJYbHI1M3R3UlR4UnBCSE5GRjRJYmlHTklJNW9aMWRiNUowbmJ6OFZwZTFhclRmMmFLZW5SSkxGTkdVc3NjazBsbGptbk9TNGd1NXl6K2J0Y04zZU5xSFZjZGxOY2d6azg5QUtjZmJaaXlzVk5OdmNSdkc2ejRiTTR5ZWV3QXAwdmRsbzRoMEhhZFozaTgxSHBHaytkNldJaHVJZWYwb1labzQwZ2ltaGk4TU54Qk90Tzg2TnQybk5Cckd6NnhGNjVvcGFheXpSVFJuSk5GTE9jc3NlNlg1ZFd2ZGlrMTVjcmpNcGFkUG5YWHVCejBsdkxvVm8yckxRVDFsaDdqRjNqS1pBemxyOWRWNHB6cFdWUHVCTWpmUnlRanN0ZXp1a1pXenZMZk9ZcjNsZlV0SXFzYjVsUE1ZTnMxVGk5eUNLYUtuVEREUERHa01NMFU2UjdWcXUwM3g5MVhjdE5SSkxGTG52Tk5ETXlsbWhublBPUzdKaHZTOEcxM09tdWNLT1QzRmwyVjZyZXRRNDdXa1d0OUI2NDJLMHIxSG1tZlpzVG5wZTRWZlZXdVdXTlp2bGxhRWJHN05yRnhnY2hwc01mMHJuZTk2SWNyeWJxdWJpKzhhaml1Nm5jcGNMai9PdnMzUE9qWXJEcDUzRk5EeCs1RkROQzBoaWxpYXg3YnFXNzM1NzNuZlZlVld5a2xobXk3WnBvSm96bTJYWE9vN2VkZVd1SXgvZjQyNDg0eUhPZXFyZnRCNmRyRjl6YWhLOTZ6b2QxaGFoaXR1bG5NTkJrT2ViaVgyQ2pHTTdOWmlzTnNWclphWnFQRFZXV011YkxxaTZ1NDlmaFliMW9jMnNYdXNibnBsNHkreWFIdUZXeTdSd3ZxL0xiQzZ2MWptSGwrell3eXc0ZWxGRkxET2xIU09iOVoyNGN0eER2SEhMOHVNbnQ1dWIyWnBvYnRqdGUwVjhzOVA1dkdiSnA3MWViM3hrTExLK3pHYXhuUTducCtYeW5TSk42YzF0ZHpjN09mUFNBQUFBRnZqc3lscm1zZEthUnh1eTdmamQ0NVRqT200WGF1bWU1ZkU3UmtiZTBIYWJMbXZYL00yNUxEc3V0ZVY5TEZETERIUTdoeWZyL1Y0M3ZQdWdZalRoNC9MbHMxeWUvcW05M2V3N2VacHV2ZFo5Ny9LMERNN01wTm5lR2NnQUFBQUFBQUFBQUFBSXBSZzhMdXk4Y3RyNmUwakhjbzdQaCtMdjVMRHYrRTUvWHkrKzR6SjlmZytpK0lBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUgvL3hBQXRFQUFCQkFJQkJBRURBd1VCQVFBQUFBQUJBQUlEQkFVUkVBWVNFeUFVSVRCQUl5UTFGU0l4VUlBbE5QL2FBQWdCQVFBQkJRTC9BS2plOWpWTmxLTVNmbnFnVCtvVTdxQ3l2NjljWDlldUp2VUZsTTZoVGM5VUtoeWxHVk5lMTMra3MzSzFjV00rMVQ1YS9Lbk9Majlwam5NTUdYdnhLdm4yRlZybGF3UHpTcnVZcTExYnk5dWY4SUtwbUxjQnBaZXJZL0x2NVN2VVY3SldiUi9HbzVPelZOREoxN2Y0ODhzY01lU3pVazMyZExTMHRMUzB0TFMxOWtiQ3htYWZFb1pZNW8vdzhsa0lhVGJ0dWEzSjdhV2xwYTUxenJqWEdscGE5Nk55YW5KanI4TnhuNE9YeWphb2tlNlNUMTB0S1NDV05pMXhwYVdscGE1MHRMUzF4cGE5b3BIeFNZakpzdHQrL204cDhkT0pjZlRYTUVabG1mRkZKRmtzWSt1dExTMHRMUzB0TFMwdExTMXhyblhzMGxyc0xreFpiOTNONUg0ckNTVDZBZW5UMFhkYzZpbU5ZWXpMUlcxa2NXSHB6UzEzR3VOTFMxenBhV3ZRb2hIMGFTMTJGeUl0eC9ieXQxdEtDUjdwSDhoRGdjNE5naG9aSzBibHNCWXpMU1FxZXZXeUVWaUNTQ1RTMHRMUzB0ZmJLUHBGSStLVEdYRzNLLzJiRXpJSWIxbDl1eHlFRUVFT0dNTDNDSm5neXVQTk9RQkFLak5MQk5QRXlabDZvYXoxcGFXdlRTMTZsRkZGSDB4OXA5T3hCS3lhTDdIVU4zeno4aEJCQkJCQllTTHZ1cVdOc3NlUW92cVMxYVV0aU14dVk2cmtwbzA3eFhxcm1GcnRMWDJOY0hnb29vbytuVGw3eFMrK2J1ZkVxOGhCQkJCQkRqQlI5dGJpZUprMFdQaWZUdnpReHpOdlZQQkpqcERETmxxNjB0TFMwdExYcWVDaWlpaWlqeU5yRFhQbDFQVW5ReTFvMjduQVFRUVFRUVFRQ3JNOGNITG1nOFR4aVdJczBhcnhMRFBENHBkTFMwdEloRnFJOVNpaWlpaWlqemhyWnFYUFhxSzE0S1hJUVFRUVFRUVdQajc3ZkluTlcwQ0NPTERPMlZ3TmV4Ymo4MFdscGFXbHBFSXRSQ0lSUlJSUlJSUlJSOU1CYStSUjlNM1krUmY0Q0NDQ0NDQ0NDd2NmMTV5c1hkSFJzZU5ENjhFYkZpUHlSMHBGYmk3SDZXbHBFSWhFSWhGcUlSUlJSUlJSUlJSNXdOandYK2NyUDhlandFRUVFRUVFRUVGalkreXB5OXZld3Q3WFZwekdnZGppMnp4eU1leXhISldjRVJyalNiWGtlbTAycVdwRzZPV056SEVJaEZGRkZGRkZGRkhuSFQvSXBjZFZUOGhCQkJCQkJCQlFzNzVBTkQwdk0xS3EweGlKUGN5T1lPTGdIQjFiUmpjNVBZMTQrS3piV01ZcnVUYkNyVnFlZDJKdWZMcjJJV3pOcDFDMlRLVisxeFJSUlJSUlJSUjU2Vm0vczR6TXZteVNDQ0NDQ0NDQ0NDeFVmZFlYY08vMElCUmhpS2pqYkdyTUhrVUxaV2oxZXhrZ2ZpYWJqWW5xNDJDamVndHR0WFlLMGtqQTlsaUl4U0ZGRkZGRkZGRkhqQlMrTEpxdy93QWNIK2VBZ2dnZ2dnZ2dtaFlxUHRoVk8zNXM3OS9KNVJsZE9FOW9oem1Pc09ta2QwOWUrVEJrWVBMRzVGRkZGRkZGRkhocDdYUk83NHVvWlBIaStBZ2dnZ2dnZ2dtQlYyZU9ITFQvQUI2T0xrOGQvd0M2NXdhMnhQYXRySlVqVmRWb2lIRzRuREVxL05qMk5sbHJWcmxPZGxxdGtvUEhJVVVVVVVVVVVlY0ZKNWNaMVUvVlZCQkJCQkJCQkJOVkpuZllYVTFqdXNkUFV2cDd5djdHc0JBOUh4dGVoOUUrczE5N2pxU3A1Nml3Rjc0dGllTnNzY3pDeDVSUlJSUlJSNTZXZnVqMVc3OWRCQkJCQkJCQkJOV0tiOVpYdGpqeDhEc25rV2dOYjdPSWFJZHpTYzVXNzNtQi9raDlTQVJld01UMWJxV0tydW5iM25oeXRmdVlVVVVVVVVVVWVPazNmM2RVSC8wRUVFRUVFRUVFRTFVV2RsYnFDUjVoeDFSbE90N3pQTmlWb0RXOFpXMlFuNHl5SXNSM2ZCOTNOYTlzdUlZeVp2MVprSVBCTVVVVVVVVVVlT2xqKys2bS9rMEVFRUVFRUVFMVF0N25oUlFidWN6U3Npang3bnpEaTVPcVVYWXpqSlhmR3NkUzhITGlBSzdqS1U1d2EybFA4aU5YSHVpcTA3RExOZmk1QUo0WGd0Y1VVVVVVVWVPbC93Q1I2bS9rMEVFRUVFRUZWb1JlQTQ2QlFVMnhTS3pOSFhoeEVzdG1OT0lhTDFwMXllQ01SUkszTjQyMVkvSkp4ZnRtTVkrbDRQU3hLWjN4dERHTExXdkljVTNzb0tkdmZCaGJ2eExBL3dBY1ppdWlpaWlpaWp4MHYvSTlVZnlLQ0NDQ0NDeE1IbHNaZkxTVmJsSE1XYkxtN0xaSHRqanl0NTk2ZWxGNGFpeTkvd0Fyc0xGNUxhc3pDRm0zUGRYajhjYXRXVlNxaUwwdFQ5eW9NMjlaT3oyTmVvVzlzVlc0eWV5cmpleXowN2Y4akh1REFuTkRtM1lEWG5LS0tLS1BIU3cvZmRWTi9jb0lJSUlKbzJhY0h4NnNHRmg4ckdOWTBuUXptUytYSmhZdk5rbG03L2pEVmdvdXlwTkkyS044cnBwTWZIM0ZUekdWMEVMWXVKckRHS3YzdUZ1ZmlCblpGYW04TEpUc3NiM3pYcGhYcTFKelhzc2NIdHk0MWtXUGZISlFzUjVDamk3Ym16ckpWdmtRT1JSUlJSNDZUYitwMVd6ZFpCQkJCQllTdjVKa3laajVWMUJrdklWMG5Fc3hmRlNMWmNZV2w4ZzdJWWJsbzJKYTdUSkkwTmlpc1QrUlZZZkcyV1prYWxzUGtWZUx5U1c1dTNpbXp2bG1rRWJKM2w3bnJIRHV2OVF6L1Z5NmVzK1NIcUp2Ymt5c1RkTksxMUxDRmhNbDh5Tlp1dDJQS0tLS1BIU3pkVXVvbysvRm9JSUlLSnBlK3BDSUsrWnZpbFg2VzJhblVHVDhZNGdtWmpNTExLK2FVTHA2THZ0NVc3NW5zV09ZMkdDV2VTdzZuQVFwR3lPSXF4Qk5qWTNoMWVJcDFNS3ZGNG1Xdks5N3lubFlmLzZyY3BtbktwMkRXdGRUOXJwanhoYkxacS82dGF6aUw3YjBFMGJaWTdjTG9KeWlpanhnSS9IaTdMUEpYUVFRUVdBcmJkYnNSMWE5eXcrMVlpdmlsaGlTU21kdmZldFNXN0FUTnVOZU8yeWhEaDUxRGlvV294c0tIMCsxSkZHOVNZNnU5REhPamdueHR4aW1pbGpSVTlneTF1QVMwM3BSWlZTZVN0UGo3a2R5dm1Ldm5nS0tLS0FKTUxPeUpaZUx3NUVJSUt2RzZhV0pqSzlmTlgvbVdPWWFWdVZRWU82OVJkUFJxSEUwWXhIRkhHUHdpQVJKUXB5S2JBVm5xZnArdzFTWXUvR25Bc1BHUHR5VTU2czhkbUROMVBCT1VVVmhJdk5rK09xWU5PQ0NDNmRyYWJuYkU4N29zSmZlb2VuVkRoS0VhanJWNC96WHhzZUo4VlJtVXZUMEJVMkJ1TU9QK2ZpNXBvNHJ0U3hHK0dVOGRLdy9UakxWL2swWWNWZWxVR0JtVWVGcU5VY2JJMmY2ZTdqcTlwOCtBQlV1RnZNV01yL0dwZjhBU1A4QS84UUFMQkVBQWdJQ0FBUUdBUVFEQVFBQUFBQUFBQUVDQXdRUkJSQVNFeUFoTURGQllUSXpRbUJ4RkNKQVV2L2FBQWdCQXdFQlB3SCtXVjQ5bG40b2h3dVQvSmtlR1ZMM0ZnMEw0UDhBRHAvOGp3S0g4RXVHVlAyWlBoYzErTExNZXl2OGw2OUdGWmIvQUVVNE5WZjIvU3V3S3JQcGwrRlpWL1hwd2c1dlNNYmg4WWVjL2Z3Yk9vNmpxT282amZneXVIcWZuV1NpNHZUOUNxcVZzdW1KalkwYUY5OHRqWmxaZlpra1YzUnNXNG16WnMyYk5pWW1iNVpPTEc5ZlpiVktxWFRMeFFnNXZwUmpZeW9qOThteHNiTXl6cXRaVmRLdDdSUmxSdC9zMmJObXpZbUppWW55eXNaWHgreVVYQjZmaHdNWHR4NjM3OG14c2JMWjlNR3grWm9UYU1hL3VMVDl6WnMyYkV4TVRFeFBseERGNjQ5YThHRlIzYlBQMjVOalkyTm1kUFVFdkJWTndsdENzVFcwZFlwQ1ltSmlZbUppZkxObzdWbjF6d3FlMVV2c1kyTmpZMlprdXF6WGh4N1AyczZoU0ZJVWhNVEV4TVRFWjFQY3E4dmRjc2F2dVdwY214c2JHeVV0TGJKdmIzeWZQMlpHOXIzSGtKZXhLK1RLcjNGK1pISVRsMGlZbUppWW55eUsrM1k0bkM0Yms1Y214alkyWk05UTlMcUZMektMZXVQMkppWWhQbHhTR3BxUncyT3F0akdNWTJaYzl2UjgrZzF5WlJiMFMyUmUxdENFSVJ4T082dG1FdFVSR01ZeVRMcGRVbXhMWHBOR3RHSmIreGlFSVJuTGRETVQ5R0l4akxybFg3a3N1RFhsNmUrU2V4UFQyVTJkeU94Q0ltWCtqSXdudW1JeGpNbTEyVDN5YjM1Y2w1c1l2Q3hDZXplbWJNVzd0eStoQ0ltYzlVTTRiTGRPaGpNMjNvajByNU4rWkprZmNiMkx5OUQ0RTlEOXhDWmczZFM2V0lpY1RscXJSd3VmK3ppTWswbHRtUmQzSk5tK1dtYTlMUTArZFZqaTlvcXNWa2VwQ09LVDNKUk1XenQycGs4dW1QeVplYkd5UFRBMXMxL3c2TVRLN0wxTDJJWmxNdmt5Yk81YTMvSmYvOFFBS1JFQUFRUUJBd01FQWdNQkFBQUFBQUFBQVFBQ0F4RVNJQ0V4QkJBd0V5SXlRUlJSUW1CaGNmL2FBQWdCQWdFQlB3SCsyRjRISzljSXpGZW81ZW81ZW81Q1lyMXdnNEhqenVrRFVaQ2ZFMlFoTmtEdkdUU2ZLZUI1bVNrY29HL0FUanVVNStXaGtlUVRtbHByeHNlV2xOZGxxSnBQZGtkUFJSV3Ara3NXRStNdFBqamVXbEEzcGxmZTJscmJJQ2lrTVpYcUNyVThlZTRVck1UNDRuMXRva2RpTlVJM3ZzSEVDa3g1YVYxREE0V2kydGxTcnd4dXlIZVIxblZDS2IyeHlGanNIZlNtWlNwVXFSR3VOMUhzODAzVUFnS0hhTjFGUFplNFZMWWpkR1A5SVJxUHBDN2RTUkl4a0RXdzJMVTUyclZHMnltdHZ2YXNqUXpJbW1yOFVGdk82bDZmRnRoUGJSMVFjS1krN1ZDRTBCa1ZuNzFoTWx3T3k5Vnd1bDB6QVJkcnFJY1RTT21FN3FUNWFRb204QlN5WkhRUlE3Uk5hM2R5ZHNlN0hscDJUcGhJS2NwV1Z2cGlQdVVueTBNWVhGQ0kyaC9pSXBSc0xpaW10cmNvN29DdHlpYlFGb29zeGJhQ2xqd0tJc0o3Y1RXaVA1QlNmTFIwNFkwZTVPSUoyQ2lpd2JtVTFwZVZJQkd5Z28yWktSMzBGeHl0M0ZCdG1rNm1pZ29tV2JLbjNvS2FQQXB6UFZqQ3dLa1prTkVYeVV3OTNlRnRteWhHY01pdW1oL2tWMUJPT0krMUZFR0QvVkxjanNVK21Ob0lBTjNLdXp1czZGQk1lQXZtNU5DRGNwRkt6SnFnTnNDa1pSekNuaHg5dzRVekszN3dqM0tjYlgzNmFETFpPaUJBQ0pBVHBvN3RPNnNmUVhyTytrNXhQT29PSVRaM05UZXIvWVRKNCtPRUhOZHdVR2lzZnBkUkJqL3hPYVdtdTBBMlR4azJrSTNGUnhZbXltemxnb0owejNjbFhmbmJLOXZCWDVEaUtLbGp5NFJqY21ERnRmMlgvOFFBUVJBQUFRTUJBd2tGQndFR0JRVUFBQUFBQVFBQ0F4RVNJVEVFRUJNaU1ESkJVV0VnSTBCU2NSUXpRbUp5Z2FHUkJYT2lzYkxSUTFDQWdzRlRZNUxoOGYvYUFBZ0JBUUFHUHdML0FGUjZ6Z1BVcStjRS9MZXRWa3J2c3RUSnYxY3JvWWd0eUg5RnVRL29yNFlpdGZKZjBjdFprcmZzcnNvYUR5ZGN0VndQb2Y4QUpPOW1hT25GZHhDVDFmY3ZmV0I4Z29xdUpKNjdPckhGcDZMMzFzZk9GMzhKYjFhdTZsYTdwVy94OUduVFA1TlJBZm9tY21xdmdhaTVhN3RNems3RlVMdEUvazd4WmFUYms4b1JxK3d6eXQ4UFMxcEdlVnlBQnNTZVErSE1rcmcxbzRveDVOV05ubStJcXA4VFVYSVI1VlY3UFB4UWtqY0hOUEVlRTF0WjV3YUZibGQ2TjREeHRxSjEzRnB3S3F5NXd4YWZCYUtLanB2NlVYdmRhY2NUc0dPZXdocnhVSHc0a2pkWmNPSzBjbXJNUHo0QXdRSHZlSjhxcVNTVHNHUmo0alJhRnpRVzB3UmtpcStQK253NGMwMGNNQ3RETVFKaC9GdHRGRVJwbmZ3OVZVa2s4ZGlaS1hNYW9Kb1pMRTFxbnFGbzVhUlM4dUJSbHljVWQ1ZWFMWENoSGhnNXBJY01DdEhKUVROL2k2N1MxaTg3b1JlOTFweHhPeU1yN3JSdFY2SjAzdzROSFRNSThvckl6emNRdEpHNFY0UENzU0QvQU4rR0VrYnJMaHhWc1hPRnpoeTJUcFpEUnJVWlgvWWNoc2d3WW01YUVpcmJObWl0TnFZWFlIbDB6dE1Uc1RoelZoN2FoYzJIQStHRXJjUGlITUpza1pxMTJHeDlualBkeG0vcWRtSGNHQ3VZc2VLdEs1eG5kS2MrS2hzOEZSd0xYQkJzdXUzOG8yZi9BSVVXdXhIaHZaWkRxUE9yME93MVQzcjdtN1F2OHh6bU9RVkJSaGR1U0RWS3N5TXF0V3RncS9kZGl0TzBmVjRhb1FMajNqYm45cXFjK3RXQzVucHRHTTVEc0N2RE1XRlVLc1B2SXVLTGYwOE0wazZqOVYzYTBiZDZYVisyMGpIV3ZZZERKN28zdFBKVnp0bTYzcTBOMHEwM0VZZUhEVHZ4NnA3TDZIVVpxdDJqNVB0Mkd5RDRTckQ5eitXZWhWT1BCYUozREJXaGc3d3pRVHFTYXAvNDdFa25HbEI2N1Z2Vy9zRnA0b3RQQlVPNnFqT0pXcWkxYjFUUHUwOVYzamxSb3NubXJMaGZ0cmxITHpGL3JuaXljZldkbzFuTXFnN05vRGV6VStGV295ckoxWERncUc4SzFFNmg2cXk5dEhmaGF3V0pWd1JaR3d1ZDF3VnFSNXV3cHdWVDd4bHpsUTQ4MWJrNFlMU3R3T08xbHlma2JRenl1R0FObmFXdkxtc2NhVjdPQzkyRnFpaXFMbktqM0IzYW85b2NPcXJZSTlDcUJvSEpqY1N1N2RSM0ZweFVjY3JxT2tOQWkxMkJSWWRwRVNibmF1WjhoK0Z0VlhhRi9telA4dGtzSDI4QVk0ZGVYK2xTU21yN0l0T0t0TUphNGNRdE5QYUpmOFR1SzBFaDcyTWYrUVZvYnpkb0hERUZOZHpGVko4MnJ0V3M1QlNQQjFzR3FGM3pVMjFYR2dXanlKdG1QaktWRXdPTWozOUUrRDQ1RzZ5RTJXRDBqL3V0QmxaanA1U0UyZjhBWjhraG9jSEM1TW1aZzc4SzAzZGR0SXViZFZSTTh6OW8wZmZNekp3ZHk4K3E5cmtIMGYzMkZmMFYrUFoxOWJwbVpsRHY4TnRHNTlLd2E4Vi8yemFKNTdxVDhGRmg0b3RkaU5tOXZsZW9XY21rN1J6L0FMSjBqc0dpcFQ1SCs3dFduLzJRYUJRRHQxSzB4M1J1anNhS0k2b3hQTk1mNWhYdFVSZGtydEc3eW5CV1pveU92QmV6eUh2SThPb1dsYUwyNDdPZG5vVTM5My96dEc5YjB6SklSV1RLSFUreWJFM0g0anpPdzBUTjNpcUREUDdORGU4NDBWc1dTZkttdGVDMXpicUhZV1hBRWNpaGxHUXYwTXJUZ2QwcldGRHlWdzFEaHNwQnpqWCt3Yk5yZWVaMlZQdk5MTWZ5amoyQzk1b0FuWlE2NjF1amtNK2pZZlZXanZIUG9JTmFaM0xndExMclRIOFo2bEdUQnZ3NWk1eG9BaklCUnRxZ3pTU054WTJxYkt6aitNNWJ4NEl0ZGNSc1QrN1A4MS9zR3hHbFpWeFYxb2ZkVzdST1l5eUdqUW41VkpjSHUxRzhobXFUUUlNWnVWbzFOakh3ak5aYnZGWDRESE9JNE5lVjF3QVdsbDE1M1lubDJCR3pkcWcwY00yaGpPcU43cW8rdCthUm5OcENzUFBkUDN1blkwN0I5V3hQN3MvelEvZGorZXd0SGRZaEZBR09zalhxcU15QXlkV3VRcUtGR1I1bzF1SldyWFJBNmdVVVhsYm05bmlPb040ODFVNE12elZPUEFLcHZKVk9QSE5ZaXZKNWNWcEpMNVhjZVhUc1dHYnFMend6YUpoMWpqMHpNYnlDbWhId2ZuTkt6azhyMlNWMnUzYzZoVmNic3hhY0NpeStud25ZUFA4QTIxQy9tMm5ib0JWQmdBdGNmVkdiS1hHYVJ4cVI4S3NzYUdqa0FxclJRbnVHL3dBU2hIQUcwYzNzMEx0Yzd4SEROcEtYdktMM1lCVzNMU0hBWVp0SEV1YnVlYWcxaXRJL2pnRm8yZmM1ZzFmTWNGVW1xWXptNVBrL1JObDYzb09iZUNweDg2YTlqcU9iZ1ZhcGpxdkNkK3o4cVBmUjdyajhZelhiN2QzWVR2NkFLS1R5dnAyOU03Qm1Icm1mRzAxTE43TWNrZ2RxRGZjT1BUTk5PUjhvVmxudm5ZZEZVbXBUV0RGeG9xWU5ZRjhnM1UxZzRxbkFLeTNkVlR2Sy9Ia3Fib1dHcnhXalpqbSttOVdpaTUyYVA5VXlBZlVjeHlkMk1lSG9uL01BYzF2R04xengvd0FxTEw0VHlCY1B3Vm81UGZ0L09iVHNHcTdlOWUzSS93QXowLzVTSGRvTWJpYmsySWNGcSs5ZnVmM1VzanJ5NlhGSEpjbmRybmVjT0dlSXZHdTRWRGVaVHBaRFZ6c3hrT0VZV2hpUGRqRTg4eHlpVzZ1QzFHdXNjcUsyOFg4QXJuMlF1SlZ6UU0yNnRWNSs2cHhWN0hBY003bm5CckUrUThUbVpOeU4vb29KV21vZkhuZit6SnpxdkhkbGVTU055cmhLM2Zhakc0VkJSamQyby9tMWsrUHpOcDJqbERoY0xtcDAwbUEvS2ROSng0Y2xIRkNlL2txZnBWU2FuTTIwS3RyZWpJL0Q0VytVWnFBRW5vaEJEQThQa05YdU4xRnJ2WXo4clhlNTZGV2cwdzJldXdIN0s0RnZvVkt5T1crVGlRdmQyL3BYZVJ2WjZqTkRFNFh4VnY2WjZnMElUTW91MHBGSkIxNXBzMFJ2SDVRbFpqOFRlU3RzSGVNdzY5bWc0cGpQS0tacG1EQ3RvZGhzVGNYSU5GekdCVVo3bG03MTY5anU4bmtJOUZyMkl2VXJ2TW9lZnBGRjdrT1B6WHFqSTJ0OUI0T2hDMXNtai9SZDNKSkgrVjNNekgrdHl2eVp4K205VWNDMDljNGtaV254Tjh5RXNUcXRLMGpCM2Ivd2V4RURnTmJQRmxBNDZwN0J5bDJKdWF2WXNqamtmLzFITkg0VjdHczlYTHZzbyt6QXIyT2tQekZha01iZlJ2amFQWTEzcUZmQTFwNXR1WGR6eU45YjEzWmprKzlGM21UeWFFNzlMMVpyVnJ4Y1U2T1FVY004dVVINlJua2orTEZ2cXZjMlByTkYzc3pXL1RldGJTUDlTZzFvb0JjUDhvdHlBMnVZS3JCT2ZSNFZ6V1NmUzVSeFV2cGY2LzZrdi8vRUFDc1FBUUFDQVFJRENBTUJBUUVCQUFBQUFBRUFFU0V4UVJCUllTQnhnWkdoc2RId01NSGhRUEZRZ1AvYUFBZ0JBUUFCUHlIL0FPb3hiUDdpS1VPMitDZnBnKzdPWTk5ZjZpUFhWZmlQOTU4dy92UG1BOU1VL2JBM1BEWisrTDdNV0JsOU53cXgrZG4vQUlqcXpPYS9KckJpUDdKVHlMWUFqWTJEMWErc2JMV3FsWHovQUJnU0RSYUo1U2dLQnNEZmpyNndZR3Q4cDYwd0F2ZlJXdjhBdVFHWmRkY2VEdlkzWldtdlhWMThxamFxVlhLdVYvd3BFUlJrUnBJVUtUWDJ6cjUzQnk5NHYzNk9qQnMvMVlnUFIvZDJnNHk0dXhYVjFmOEFPZUZYZXVqbzZudE5MZHpxL3dCL3ppeGExUnJiSFozSEwzamFxS3JhcmE5cXBuOFFBU1ZLN1NRUlEySTBqTUUxamNlL243OThBRzluK1EyRFdkbCtDYVBCb2ZUeDdRUWdnZ2l1a3JncVZ3VndWR0dHRTdXckErdzBlc3M3dnRrL3dzZDJvNTJkVDhSOXliVHNoQ0NCU2c1cSt2UHBBaEZkb0ZTb3d3d3drWVlUc3NZeXdmY2tOT0dMTnVzL3dBQjFGQmtQekVMZ1ZWdFYxWHNCQ0FnUVE4ajVuTWVVK0dWdzVPS3lQMlFnZzdRRERERENSaElrWVNKMkh6TkVHa1RSSU9BdUx4M3o0L01Mc0J6MFE3Y2xVdHE4MTdBY0FJRUNXNXNYUmY1Y2FJR0E3OUUzTENEQUl3SjhuNGxjVzl0K0RGd3VwRXBHVjBsY0ZkZ1ZFakREQ1JJa0hBSFlmdWxnMGp6R1dwd0NYbzVQeWFaWTkrcjhSLzJXbkdvSUlFRUNCS0tMaVhKdStWeE1DYWs2RFR6MThadVMyTm1zckg5bnJETjdQNlNQcWZKTk9ydGdWRWlSSWtTSkVpUklJSW5GdDJqSDNTSDZsWmVyOFZFVFdzeDNiRnB4QWdnZ2dnZ1RXTlFkVmFsUUhLTFJLcVYxU3B0VnpmcDRnbkFvSFpack1YaWIwaDNMcmJYdWxkZ1ZFaVJoaElrU0pCQkJCQkU0NVNWaTM2UEtBRk5hTi93NXl2Y0krNGFkL0VnZ2dnZ2dnbGlGbzhXaDk2Y0NubHBHVkhLWDRYckxuSmd0cGJMN28vZUdpVWpLZzdWN2ZtVjFOYldVaEN5UmtlSlVxSkVpUklrWVNDSkJCQkJCMkU2aG5kMjhmZnYvQUFYcFRaMGViNGZFYlZWdGRWNGlDQ0NDQ0NCTDdNNDNvWStlTk9sU3hSUnlXdFBHcmxWUjV1cDR3RHphTjdQS1VwT2wwT3pMRzB1RHVjNWVYaTR1UFJHRWlSSWtFU0NDQ0NDQ0RpZ2lJalltektvWEhkZWRkZTBTSndReldMeXVyeDE3QVFRUVFRUVJIQVd1a3I4cXNlQzFCRXNjUk5BVldkT0dQQzlIa3hIS2thU01zQXlibk9Qa1UxVE83SHBqTDA4R2pnSkVpUklJSUlJSUlPd29JTVc2WjBmUDl3Ukw3UDhBQUp1ZjE0OFFoNEJCd0NDQ1hhWUxQRFB4MkxqTCsvZFR1dTRBRFk4YXk1VDV3a0wrcmZ5Z2hreVUzNDdMTDJiWUlJSUlPQVFjQmljYmh1SHFjbnk3THV0MERUR3ZyZkVjUVFjQXVDQ0F2TktQdS9yc1ZZem03dnRSQmN1eCt0SWdXTmp3SkFzZFpmN0dlOUdid081NndxVEo1UEVZNkhhWGdRUVFWQkJCd0RzWHJ6Q3JpOTNuang3QTM5YUx6WUlkdEE0QkJCS1BWT2Z4N0JhR0ZNVFdDUjhJenJ2MGhFZ2pweFRHN2M5LzlqQjRkemxNbzY4bU9sQ1BKS2lSUzBGczBxbm5Cd1ZlaGlVakJraEZXSHJNOUJhN1JoUktUbkJCQitFZ1dOcEV5UEpnRk5wK0JoOWVKS2pKNEdvZnY4TUE0Qk5uS2krK0VZWU1kbXVZMHpYTW5maVdobDY5T3NTbzN0eVkyTGRPUFRFMUpUdEhKcUk3WlhpN3BRTElaU3B5dUdZendqd1Zhc3BhSDByV01CYzRXaTBEejYrTTBZN0JxUkVKdFBQck1XTi9nZjdEWEVINFNTV09hTG80ZmIxNDY3S1RQSStiNGF2d3dCbVZtRGZpNFAzdzN6bE9uUHM2c0h2SnJ2Z2xRSktqdGNDdFliOUpVR2JZYjdWOTgyRnplNzJqZ3kvejVhejd1eTMwUEpqK1FLb29EcGU3eU9zTDZ4cGhTNk9HdFRaaC9DVWluaGdnUmZpWTlhNENrb1JlQkZVckt0dmYrT1FXTXNReXZReHdhbTVnOUZyNytmOEFnSm9aQnBzWFhyMGpIdTY5ajdvZElKYUZpVWozekFUckFTaGpEcFhkTTZIVk92TThOSmhmZUszNlFVd2ZpQzFSVUpFMlJ1Q0hvWWxJTmFqeGMrbDhOL3d6QmlXQVd1Q2RBZ21KUkhqUDIvQ0pZYlZ1bzRmZjhPL1piRURWZHBtUWpTS0h1MzhTWGw1OFZoanpqNHltL1ZLaWlZRGFiOWZoNXluVlN5NWpvRXl1aVdGT1E2MDVNa2VQQms1dHlZTXpYMEg3bUg4SlR2d3ZhMkZ2REh0VTV5MmVRL1BEVjJmMGRpRzJja2g0QXZvS1BWcDVIdk1CMXVDOHZ3QXZaVm9jM1lseFl2WGx4VUMxeHdWSzBOK25sdkFDZ29tWm5DOVZiZkxpbWZlYzNuNzRhYTNwVnh0UGpvK0hLYUxvZy9WMkFuSFoxMTRCWjZ2cURMLzdnbzR0SFlRN0JNeXJrRDkvcU83VGs2RUhaRWswb2RPODZkeEJoQW9EYnRxV29KY1ljSHZQWXNjeHdidVhkQUowSHRMQUxIV0ZLSm5VZlE1Um1KZERsZU0yOTFlVHZ2TkdackphTnpzUWRobkUxY05YN0g2a3NMa1BkMjc2dUp0bTJaZ1UvVDBtSzRIb05lNkV5TmJQeG5zS1hYWUVKZzVmZG9ZT2hvY1Zjdlg2WHQzczA2TzB0UG5veGxlS3dwMXM5SGhqdE1GdlVMR1pIa0dUbUNiZUVhVGFHZVNLbG1yMDh6dGhEanI2dzhrK1kvSjd6MnAxelh4eG1VUVhZUFdBQURTV2MwRlhlTzlmUUpaZkVsa1ZwSWRjcy92SFd6Tjk2ZEpnYXZSTmppakQyeGwvM0NITUt2TnNmUEZXbEJxeExHeVhsejRGZ0ZhdTAxYWJidUcvQVJ4WWIzck1SUEJ5WGxiangwazZueVljQ3FrM0hpNiswUDFuSkRWdnRiK0hjWEhhMWNKZTAvVk1EUlgwSGhTL1BQWHBMSWFMa2VQVnZncE1CbFl4TkVEelZxL1dhQnRIQTdERmpvYzRsNFZyVDdlUEV3bGZWSlVVMUw3blk0cUJiRUl5b2RYbjNUUkdGSEM5ekxJM2NwU2F5RmVMZkQvdkVFcmFUZ3Rucy9QOGlHeGtlTitzZENlLzRmZjFuSkJYVjl4K0NldU84NzM3Zk1QSldndXJ0WnB0NXpESWEwdzhVcjFqUXZqSmQxRDBrdE5pVTJpbHVycGI5eE5DYk1lL2ZoY1cyd3VybDkxaEJwR1BYUStmRGhnZ3Z4R2Y5bVVJdDdQZTROcHJLTjNRZk10YWpaMkhrNmRpNnAxSnYwbXlMRThmdnJ3czhZeUhSTjlRRENxVDBsRk5zcDVOL1hIQzBOcDVMTThrOG5ZMjd5WTVMQmZmamdTSWhTUndaY3B1Zno4SGJPMlBjbnhLNk9yNUgrOXU3RWhLQUc2eGtCVzh0WXMrQnBMWGVtcjR3c0c4a0VDdzBHc2F5MmFsbCtmY2JlY2VoM1Vjcys5Y0xUbWphZVhlelZBc2F0ZlF3UjhhZzhYdUx3SEltRmN0ZFgvSXRHWlRKcHhadi9JSmVwcndiS093NlJhSjJHZ1JzcjlOSUZ0QmwybGxWWnIzdytib0k3b1MycnV5b00xSG14UWFoWGVkSUgxb3c4eDFJbFFPeG1IdGJlZWYzRlRNRUhlWWNGZWhheWVzWFNwWGhqeHJnRGczTzl5aFJSRVJwSFo3ZSs1bnU1MTJQTWZ6dHpOZ3o5eC9qNDRZbFJFYkx0dzVOUWpWK25CNndtUGVmMUxCV0xYM011WEkycTJxN3dWMUFBNnRRZ3NWdlFDWWtvK0ZWNHpYRFd2TG13eGFqMVk3MGZVdzZNdVo2ZEpqMWZJMW5wQkgzWTFDZ2ZSS1ZsVXltMzk0Q0s2Wk8vYUpsN2puRnl5K1FjaVBMSzV5dnlERWRLRDN3SXAxblhYL0FOZTVMeC94Sy9VMXdvcjd3Qy9VZk1yWjlVUGo5T2tLekFNNHdlWjhjTjNCbzI1dnUvYjJlOEtlUVJHQm4xalBwZmF2Skk0TzlpU2pYTHpkNW1RekFxNjZ1a0Rvckt0MmkvVzV5TUpoanVIWDI0NTNWM0NaOUx6TCtEdDVkeHlPR2xWdHoxY0hwY0hLRndPdjRJdEk3UlhxMUQ1WlVxRFFKdnExS0Z4dk5wUXU0ekw4VFBJL1ZucCtIQk8ycTYwMUdaSjVwZHFsdHFieHNUT2l2aVZXYmsxSVJZQlRhNlduOWlwWGRYUTJQS3VFalhXS2I3cFE5aEhtRFkrczFjQVJDUnRsMjg4a05FdXJiaVB0N2t1aEFZTm5uM01vdE9rbCsyR3g1bXp3Nk93NUtVM1hpNDlLZ3ZGaWVZbEpoMnc5bTBMdHhOOTM5ZWNZVERwZVZzRWZodDR0WWRnN29UQnRVUnFybnZvd1JteEZWVzFYVmVERE1BUWFwZVR5bU5JNHU3ais4SkFvYUF0OUlzYXhHRFNyYXpYdkhnOU1MUjdFb1ZvMjBQbjFuVHVTWUlBVUZINHJmeGVOYVBuODAwaDhiSU5USE9hUFZ6VittczlSVFBlTWw1U2djeXBEd3FPdkFpNUFpYWlhTWV1RkxsWVlCMFQxR1U0SHliRGs5R05pR2l6TDVUWHJ0TlJ1Y2RjSUlsVUFjMWdDYUNPQW1BVlEydlB6d3ZIQ1ZPYWpvYnZnWmxPV1pYWU40MTVrYTgzeTI2Y2NYVzd0QjdXYnREemFtWEpkOCtsKzhFblhRZmxCMWM2YjdwVUY4aVA4ZENDUE1tdngzcWo2UzZVWGE2ZXVmV0NLSHNGZjdJVXBYTkhzWThHTlFvK1R4ZnRQY3dQbmt3RmhmSjVUU3E5OVA2Y2ZWQkRXcXZBeDYxeElWVDhzL2MxY2VoL045amQ4L2FKcWhXZ2VMU3VmbHppUlQ5TEhnWE1RdmU5SDFmaU8yUzNkUEl4S205TkVEL2JWaThpZmVKTjQrdXBjUGRjSDZtS0x0cWV2ek11OThEVTZsWGs5WXhvdkQyNUpMUWhwK1Rwd3VzR2d5dC9UVi9YbE51RmVDZzhKaytKWElnNyt3MTlJclBUaDdtVmxxTmY0MUtnN0E2UUNxLzhBR0tnWU1GWVdKaUNkckhxUVpmV0R6cUJoaEwzMnZyLzlKZi9hQUF3REFRQUNBQU1BQUFBUTg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4OEwwRHp5VGlZSDg4ODg4ODg4ODg4ODg4UEREQUFBQUFBQUNqbTg4ODg4ODg4ODg0cUNBRUV3TU9Nd0lJQVNDbDg4ODg4ODhhS0FCb3lnYmpQVG5UYUVCQW0yODg4ODg4NkFjcVhnSHU0dzBJa25yV3NBbVY4ODg4YUFBQzNaMFArTmROUVljRi9DQUFXODg4NUFjQ0RWbzR3VTUyaW50aFVvRENzQ3U4OERCUy9NOGI4djByWGlyQ2o5OE0veUJUOHVDd1BSdzQ5OHVHMnZZZFVWNjl3aFBnQzZwRW1iMEpPSjg4ZSsrODgwYnBQRjRuU0laREVqWmtkaW04ODg0ODRxb3lydXNZbFRNU2lvYkVnYitEODA4VThKTTg4d1B0UUluVUFvRWo0WGRRMFlVUmVYY2kweHNHSkQwVElHcVdEcjhsVkdPb3NKSTZGNm1IckxMWEJvQ2lVTDdHQlJoQVZqMUJ0SEovUDEzdDNIZ0VOb202eG5CTk5lYzg4ODg4RmdmZmpsUlVZT1VReHErODg4ODg4ODg4ODg4OHNHeEM2Mzg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODgvL0VBQ1lSQUFFQ0JnRURCUUVBQUFBQUFBQUFBQUVBRVJBZ0lUQXhVWEZCWWFGQVlJR1I4YkgvMmdBSUFRTUJBVDhROTIrOU8rS3JKQ1YrdFhaTDlLc2tCZGMrYWVnOXJMTnNxeVJ5SUJzV0NIVlpBNEZVV2ZhMng5eXV0L2dFQTF3QVErVjBhUGhOL1kyQWZPbWFPUmtGQ25kT2V0Z0FZcDRGRW9LekErVXBxamtaUUg1cWlmZWhyR2xzQUFZcDRGSG82aVhjN3dKUU8zTVlaY0xXaTJBQWJESDhrcjJCQ2tvQjN4aVJjM1NBQUFFT25Kc3NSYkJ6VVpnQndqMENBQUFPeDJJYTdRRFRBQUR2dkU4QTdnakVtR29teGltNm1BQWg0ZmZXY3dCL0Nld1dpbGVtQU8rZEZ6SXpBTkM1c2hoQ1NhRUF3NkZNQzdBb0RJNHRDZkgwVENQeFpJUGRTQ0ltMkIyaUdNSkI0eStCUmlaTk5oQ0FZdWdBRkRPVW9qd0FtTnZST2d1aE9BYWNEU0Z0OFJHSFlwdjVjYWp3TEtMV0dsZ0x6QkN2Vmg3WjFUdDRXWkZiVFFtZWdZSUtJMlFzWDk2TFRmdVgvOFFBSmhFQUFnRUVBZ0lCQkFNQUFBQUFBQUFBQUFFUkVDQWhNVUZSTUdGeFFHQ0JrVkNod2YvYUFBZ0JBZ0VCUHhEN3MzWWZBcVAzbnZGMzBhNUViOS9EZDc4aEpZOTVqR0ZDU3ZBdEFlK2JKNGtEeUtRa3E1Q1N4ODF1QzNvU1RuWGtFaEpWc3VHcmlNUzBjdmp5aytkUHhiUFNlT0xQV1BwbEFOdklVZlpxY3dsVDVRWFBPOHhGTVJSRWlZUVVHbVlFRGpra044T01DOUwxYjZySkNja2JteEJaUU9UTzcrYVdWOTJQd1NYc2FoZ1MzWWZzNGlZL1M5ZDl5WWNXdEt6NUtrSitNU1ZWbHptbnpOVGJnbTJ6QWhNVDF5SmtNOUtIbDRJaE5LUmEvd0JZOTVaUEd6Z3l2Yk44akkrQkVEdUF0OWtxR3RSMzJRZFVHU3BlcVVrc3d6TnFKTU1pU0dqUWxCN0htN1I4aFpwc3ZyZ2tBL3h5SjJDQmhVVjRvQjJ1UWtMV0JFVUdQUlF5UFJMcWdvdmkzOFVDbVFzR0JRc253UEp3WVJ0eE9SNW9SazI2N1RNWlNoQWFSMUFBZm1DUUtaREpRYUpEd1k3MFliYmZRQU9JNVJzaFBnalB1Vi8veEFBckVBQUNBUUlFQlFVQkFRRUJBUUFBQUFBQUFSRVFJVEZCVVdFZ2NZR1JvVEJBc2NIdzBlSHhnRkQvMmdBSUFRRUFBVDhRL3dEVUhRNmpldGpVdDdRbmtmTXQyMytna2NsbGFvS21QM0t5SDRjdmNhRlBxbW5qYkdzTHY0Um9XS1p6bFZEV0VNdDlEYis0K0JNNE1rNmYvQWJXWTJkNXY2UitlM0FEeDZ5bFZBVmVkRDE1VUlGZ3FobjNPUEg5Z1l4Q3dRN29YdkhnTURaSkxOc1FzMHVHajhEOG1CYWxnQ0c5a3lJQU1DQU1LNE1nRVREaFpFbUVWSW9NUGNNUXFFczBUN1h5Mk1pczZlM2haS3NwYUJCQkpFbUk2WGdndmFXU09oTGtrdUF5bjgwc0liallBQUVlemY4QVJZa0FEVnl3RTVIWkNVaEJwVFE5MFpleGJzVDluNUJGL0lhVTVhcjJYRWw5dXEzK3F6K1BIMHI1QWZtMGZKZTYzSnQ3RGtIVHdheWZiUk5DcnQyK0dXcXVqRkpXWDI0TC9xcXEvTldtaGtZSXY5dDFrUW9neDlXY0JqaHpiOEh0d2w1enhCSndLekVVcEFRZWpLc0ZseUdnbkpwTGVmSjdOWDZxcXJCd3RuTHhCQk5JelFUNU5ROEwrbW9TRzdrTVo5c1dzVytpOUkvbUdBS3JmVFliTldzMEQ4SVUwNy9vZ0VGYU1RK3Q1N3ZJb3h0clVjdi9BSWU0Sk9uQmYxVlZWa3E4UWd0L1FGTC9BRVdWRkhvTTBIZU41dlZQWU9yUk8zYnJkeHFxd05YSzRMdU9xdGFWTUFtMDhEQkl5Z3RKZmwvYTRsQStPR2RIcy82cXFxd1Zmd2ljcUY2NHVKL3hlUTcyOUc1ckhYNkxjVTFCNmM4RldUalZWVlRLTEFJSk5SQm9RdXRJYWZ3TlNxekFYZStXQjMzd2JrOG1RYmFTSGMzOW45VlZWVmdybithV1pvYUZCTlBRYmhTYUlTZnlEdVZUMEZWVnFoWWowLzBCS0VPeUp6NUVpODJNRzJwMGxDZ1M2d01HSzlucWZZdllydnlBQ3ZLMjhuN2IxVlZWVnNwM1gvZ0FMaWRqS2VxeC9oZVdHOU1BQXFxcm9QdWpQK3lwYWEvYXA2clJuZkdTbUJvNmRIWXhJc0RhWHY1Z3lEbmdSOWdFdXo2ZTNwQktxcXFxc0NBSXQ4WVViTnBMOXhXWENqRWtTMjhrUUMwR2hVSjZLcXFBQlN4aTdlTCthUUczZ2hDa05nMFNveDdXS2pWVmlkb2RGK3dTVlpYa2d6UFVzdlp5VWhWVlZWSzZSL2lMNElMQ09VMU04TXUrKzBhZjZyVkpLS1ZWT0JWYzV3ZllpVllXMnl2OEJnSUJKU21uWnFxMCtVazBkQm9OSDRBeStKTms2ZWdBQkJ4cXFwVlVvd1Zta1N0dkJINmJjRGNKc2xNV0xBek92QUtDVlZPQkxlT0xZNmdtcjUyNzcvMEt6S3hMa2tySlNtcUl3V1NNUW4xL1FMTTQ4ellaZ1Vmc1RRQUtxVlNpbGQrcklBQllVdDJNWEVaaC9hT2VsU0NDQ0NFZ25BcXExRjFmOFFSZDF2MHYwbUhvaFRPWG5IbEYxM2xsblNDeFFuMkVuR0dOZHRVTG4wN1BnS2FCQUJSUFNBbVFsc0ZQTTN4elV2ZW1acVhoQUJBQ3FDQ0NDQ0NVYkFBZ0VlMVcydzlqTTJXZ3VUaDFUb0lJSUlKUlNpNWZjS1JURnBGc1RYSWhhTUFEQUxnM1pWWTdBaE9ZeTc3REg4ckw2dXBpcHdDV3BZUGtEQk5LeEsvTmZSSEt1VnJva01nUTU0dHE0YkpKR3Y1TWRiT2szRWR4SVJGbEVYNFAwTWlTN2FBNVRIUVlTbVNDVVVFRUVFRXJiMS84QXVsRHdsc1M3M1AwUlVFQ0NDQ0NDQ0NVVjVTZWdMdUdPN3VqaEtQTmdxL1ViRHdqRXVWcVNWT2ZjeEFyVmNvSFhQaWVjbzNRUll2OEtIUVhVTXU4WUZMUGhMbzg5eUZLUXFOcmczMndzTkZDK1VwQUZCQkJCQkJCS2dzeUpRU25EUVJ3Ylo4eXFHd1FRUVFRUVFRU2laMW5YNGJtWmNoblZhNjdtbTRVK202Nkl4OWlLakxxRkJKMDRFakRSU0FXRWtVK3g4RGRDSWFhWUV3NTFJb0lJSUlJSUpVL013RjRQcXdwR05OLzloa3FJSUlJSUlJSlJhQUFzZ3I1enpHcktmSHkvQ2tGUGIwVENKd3JIUGdrUU4rWDRTRWhaVWRmaUJSQldhVVp0R29Ma1V4YzdWeVZCR1JxSWNMV3VHQk5DM1FWdGZMRklBRXBvcmxsNXJ1bllsWFpYazFRb0lJSUlJSUpWZlVIcjRBdGI5SC9BREtJRUVFRUVDQ0NVU3dlTjhsY1ZyR2wzZGpEUEdPN1A1OUNXZk5QaGlBQzZ6YmJWWWtFbUxkRzRxL1h5L3NFbFpGa2xrVEpKb254RER1WlVUMUpMUXIvQUZYd2RMTmtJcG9OQnVOWlBKa3llUTBJSUpRSUlKd0IzYms0Mi9xREorM2YzMFZKVUlZQWdnbEY4ZFpmSkJ5U2lzU0x5b2ZFTElCTEkyR0lzRnhxRkp5MnlQZHk5bDluQjJsNVA0RDd6eklXUEM0SkxRanpReDJ6bGZLUE0rc25rWlJHWXJYaXV6OEN3eTNDSjNQUVFRUXhLRUU0QVF1NHZ3SEkyUGRGT0FJSUVvUUlISVhHL1hENERLRUpMQ0U1Nk1MOHlDb0NqSi80R0Nxa3J1N3k0TzlPaEdZaDIyS21SbW1TRGt3Q2JrODUyekJBWmpHYURrR1pLY1MvQ3gxc0ppRFRTYW5iZ2pRUkl4aW1XWXNNWVg0V0VFRUVxWWxVRTRPNGpCZ1RpQURaU0drdFFpaElncVFydUJCREFUZlFkRU5obHk4WG90eEw4akQvQUNjcVlrWElDRHJESWp3bzNHdkZ5M1I4Qk1Zcy9XdHVhMElSdlhsbVJkaE1WZDV1c2FKc2FIaElTV0lTTmVCNVhvb00yNElMUEFwNHM3dkxTTWhqVHduN3FTNlZQaEFFNEJyZW92TVhvNEFhNlpUSHlKb055NTNQK1IrWW5EVkZ1SmpVK1NhdG15dTdlU29KcFJtb1NRd1J6ZGNRN09WVjMzR2JDbUVTOVVMQXdvOXFpK3YvQUFzMktWZVl6TWYwcXhNaEs3YklxbjJLVkRPSG82Vm92NEluS0hVZysxRlBWT1A3aUdLRmduNHVHd0lUMGhLYXpHUUlnN1lVWlpmWDBRRjIwYk05VDZDQkJ2QW53ZVYrWkV4NW9XbEl3SU1oVWRlWWk3RlRzaVI5cnIyeUJMZC8xRENZWGFFRDdmdE5GZmp5cTJRUi9Jd0dSaytNcHMzdDN1SVhaaHFNaDlYUnJFQVlQV3hLZncyNG5UQkdHQ3gzNlFoYytSRElidkJzL3N4QWlZSS9TQWdleHZsTjBDYUZMV1pnTHY4QXNOdVFtcVRWOEZLRTlUSWRCUzltbVRaUFFvd0dZOUliTHBQOGwraEFYakFHTXdQc2V0ZE1oRnZhV0ovNkFZU2JFT2tRd0pJU3p5UkRhazNEVkFJeFBib1JrWWZubUdrZi9CVU1Vdy9pTlNBK3VyZWlNWXhoaEYxblVJSWthRVRRSDNVTW8vc0laOEl5SlovSmJtWlBPV0xjeU5PMjRMZmhRQUk5UXBpSm9ySnI3blV2R0FlUE1ocit0cWpsbmFUUkN0bW1PZlFsSXZKdXRJU0xNZjhBbnhpUTllSnh1K0Z6cEFiVTNhLzA5QmJFQUJKbzQ2dHZvZ1BNZVBnWUppVWtWL2J2QlgzWEh6U1pHUjRPOHI4dGFZcENlTkRRdEtsTG45VlY0emdIa1ZBaFdaSjRBUys4Qms1dHpLaHdFVTk3K1l2ZW53elR3TEVoUmQrRjMvQk5JNWVlQld1aHloYjV6RExkRlZsMFlYek94NkcxUTZBUmJMQnhEUWZPUDZGQmJRc1ExWDlBaDFRcU9EQjJpdmtnSDNEc2tFL0F1VHJqRDVOcUhkRUk3WmZxWDR3TU1IUUg5ekpIM1J5aDVPSUNlSWxnNXdmTDd1UHFiVjFFbzBlV2J6K2xxZHd3ZktyRXBkQjlhNTlrUVhEKzRCaEUyaW5naUI2cFY1RmllQWdqaEloUUMzL1ZRTWhtNTExaHpoaitaY3QrdWpIL0FCRVp3a21uUkFyNFloUmJDWGwxVWdUNndzQUpyeG9JTU16NTkvRDJIczBCMUFUY0d5anFReFVRSWlHbDJCQ1IwNWtPeThUemlCZkpkYm5BbjNGcm9HNXFBMURFeVZQdGhCWWRXdHJ5VTZVOXNhSVcxR1FLZkFCUEdjQUhva3pESUVsc3lTRFVlN01OUG5nV3RJSm9HNW9hSWNHWmF6SkV4eVVKcXlNa3ZTVDNIbmM3aWgvbmkwaEp4cVhGbkFPT2k4ajJLWXBmcVEvWVNjQVhqT0FmMGhneVFlUnhvM1pDTlF1SmFsL1I5cjF2OE56VkRHSlFrOFpBS1poSExaUU82dWFidzZQOTZnWWViZGpBQzVHTGRCdDVZenV4bmVucUphZ1A5ckJhdndib2pjV3IraXNLeEl6NzlQQitPbVdDSzMxOVByVEdqeGltVWlZb2N3eFQzV0J0eHdVZ2dRb0ZLUmp3Qkd2eW9zL0VzOUt3WmRnVHZuTnVpZHZnUnphK1F3MURDaEc5NEV3b1dRN0s1ZnJIZmk3UU1NWnVnajhSMkJOMGVWeUlFaTl6SUNlUVFBRkJTUDR3QkxtOU9YV0NQZThYS2ZHdVczMEV6TXlRWnlRMTRRSXpHY09xRzlJMlhrSVI4ZzlBYWhmSFVBU3pEZGxPWW13b1JYd3pySGNMc2xJZ05FbTYxdkFObmFhR24yQlE2YkJ1RXl1SVFLRlRxZGZmOWFPaUpna2pFOE5xOUQxRnovQkNGOEMvOHNyblFURStWRytZd1hLc0wvMGQvOWs9Ii8+CjwvZGVmcz4KPC9zdmc+Cg==" width="54" height="54" alt="logo" border="0" />
+                                            </td>
+                                            <td align="left">
+                                                <p style="font-family: Inter;font-weight: 700;font-size: 18px;line-height: 24px;letter-spacing: 0%;color:#1A1C21;">Iceberg Dry Ice</p>
+                                                <p style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">329 Churchill Avenue</p>
+                                                <p style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">New Westminster BC V3L 4P5</p>
+                                                <p style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">Orders 604-524-0609</p>
+                                                <p style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">OFFICE 604-524-0601</p>
+                                            </td>
+                                            <td style="vertical-align: top;padding-top: 10px;">
+                                                <p style="background-color: #FFC107;width: 89px;height: 25px;border-radius: 25px;font-family: Inter;font-weight: 600;font-size: 16px;line-height: 12px;letter-spacing: 0%;text-transform: uppercase;color:#000000;padding: 5px 0px 0px 0px !important;text-align: center;box-sizing: border-box;">Unpaid</p>
+                                            </td>
+                                            <td>
+                                                <p style="font-family: Inter;font-weight: 600;font-size: 36px;leading-trim: Cap height;line-height: 40px;letter-spacing: -3%;text-align: right;color:#B2B7C2;">Invoice</p>
+                                                <p style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;text-align: right;">#[invoice number]</p>
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+<!-- /Header -->
+<table width="100%" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#e1e1e1">
+    <tbody>
+    <tr>
+        <td>
+            <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff">
+                <tbody>
+                <tr class="hiddenMobile">
+                    <td height="30"></td>
+                </tr>
+                <tr class="visibleMobile">
+                    <td height="15"></td>
+                </tr>
+                <tr>
+                    <td style="position: relative;">
+                        <table width="480" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff">
+                            <tbody>
+                            <tr>
+                                <td style="vertical-align: top;">
+                                    <p style="font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">Billed to</p>
+                                    <p style="font-family: Inter;font-weight: 600;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#1A1C21;">Company Name</p>
+                                    <p style="font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">Company address</p>
+                                    <p style="font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">City, Country - Postal</p>
+                                    <p style="font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">Phone number</p>
+                                </td>
+                                <td style="vertical-align: top;">
+                                    <p style="font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">Invoice date</p>
+                                    <p style="font-family: Inter;font-weight: 600;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#1A1C21;">01.08.2023</p>
+                                    <p style="font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;margin-top:15px !important;">Due date</p>
+                                    <p style="font-family: Inter;font-weight: 600;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#1A1C21;">15.08.2023</p>
+                                </td>
+                                <td style="vertical-align: top;text-align:right;">
+                                    <p style="font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;color:#5E6470;">Amount</p>
+                                    <p style="font-family: Inter;font-weight: 700;font-size: 20px;line-height: 28px;letter-spacing: 0%;color:#fff;background-color: #0B75AF;width: 128px;height: 32px;transform: translateX(85px);gap: 10px;padding-top: 6px;padding-right: 40px;padding-bottom: 6px;padding-left: 12px;">
+                                        $4,950.00
+                                    </p>
+                                </td>
+                            </tr>
+                            <tr class="hiddenMobile">
+                                <td height="20"></td>
+                            </tr>
+                            <tr class="visibleMobile">
+                                <td height="10"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff">
+                <tbody>
+                <tr>
+                <tr class="hiddenMobile">
+                    <td height="60"></td>
+                </tr>
+                <tr class="visibleMobile">
+                    <td height="40"></td>
+                </tr>
+                <tr>
+                    <td>
+                        <table width="480" border="0" cellpadding="0" cellspacing="0" align="center" class="fullPadding">
+                            <tbody>
+                            <tr>
+                                <th style="font-family: Inter;font-weight: 600;font-size: 8px;line-height: 12px;letter-spacing: 4%;text-transform: uppercase;color:#5E6470;" width="5%" align="left">
+                                    #
+                                </th>
+                                <th style="font-family: Inter;font-weight: 600;font-size: 8px;line-height: 12px;letter-spacing: 4%;text-transform: uppercase;color:#5E6470;" width="45%" align="left">
+                                    Item
+                                </th>
+                                <th style="font-family: Inter;font-weight: 600;font-size: 8px;line-height: 12px;letter-spacing: 4%;text-transform: uppercase;color:#5E6470;" align="left">
+                                    PO #
+                                </th>
+                                <th style="font-family: Inter;font-weight: 600;font-size: 8px;line-height: 12px;letter-spacing: 4%;text-transform: uppercase;color:#5E6470;" align="center">
+                                    Quantity
+                                </th>
+                                <th style="font-family: Inter;font-weight: 600;font-size: 8px;line-height: 12px;letter-spacing: 4%;text-transform: uppercase;color:#5E6470;" width="15%" align="right">
+                                    Subtotal
+                                </th>
+                            </tr>
+                            <tr>
+                                <td height="1" style="background: #bebebe;" colspan="5"></td>
+                            </tr>
+                            <tr>
+                                <td height="10" colspan="5"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #1A1C21;" class="article">
+                                    1
+                                </td>
+                                <td style="font-family: Inter;font-weight: 600;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #1A1C21;">
+                                    LINE ITEM 1
+                                </td>
+                                <td style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #1A1C21;" align="center"></td>
+                                <td style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #1A1C21;" align="center">1</td>
+                                <td style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #5E6470;" align="right">$299.95</td>
+                            </tr>
+                            <tr>
+                                <td height="1" colspan="5" style="background: #D7DAE0;border-top: 15px solid #fff;border-bottom: 10px solid #fff;"></td>
+                            </tr>
+                            <tr>
+                                <td style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #1A1C21;" class="article">
+                                    2
+                                </td>
+                                <td style="font-family: Inter;font-weight: 600;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #1A1C21;">
+                                    LINE ITEM 2
+                                </td>
+                                <td style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #1A1C21;" align="center"></td>
+                                <td style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #1A1C21;" align="center">1</td>
+                                <td style="font-family: Inter;font-weight: 500;font-size: 10px;line-height: 14px;letter-spacing: 0%;color: #5E6470;" align="right">$299.95</td>
+                            </tr>
+                            <tr>
+                                <td height="1" colspan="5" style="background: #D7DAE0;border-top: 15px solid #fff;border-bottom: 10px solid #fff;"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td height="5"></td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    <tr>
+        <td>
+            <table width="100%" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#e1e1e1">
+                <tbody>
+                <tr>
+                    <td>
+                        <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff">
+                            <tbody>
+                            <tr>
+                                <td><!-- Table Total -->
+                                    <table width="480" border="0" cellpadding="0" cellspacing="0" align="center" class="fullPadding">
+                                        <tbody>
+                                        <tr>
+                                            <td style="font-family: Inter;font-weight: 700;font-size: 10px;line-height: 18px;letter-spacing: 0%;color: #1A1C21;">
+                                                Subtotal
+                                            </td>
+
+                                            <td style="font-family: Inter;font-weight: 700;font-size: 10px;line-height: 18px;letter-spacing: 0%;color: #1A1C21;text-align: right;" width="80">
+                                                $329.90
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family: Inter;font-weight: 700;font-size: 10px;line-height: 18px;letter-spacing: 0%;color: #1A1C21;">
+                                                GST
+                                            </td>
+                                            <td style="font-family: Inter;font-weight: 700;font-size: 10px;line-height: 18px;letter-spacing: 0%;color: #1A1C21;text-align: right;">
+                                                $15.00
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family: Inter;font-weight: 700;font-size: 10px;line-height: 18px;letter-spacing: 0%;color: #1A1C21;">
+                                                PST
+                                            </td>
+                                            <td style="font-family: Inter;font-weight: 700;font-size: 10px;line-height: 18px;letter-spacing: 0%;color: #1A1C21;text-align: right;">
+                                                $15.00
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="font-family: Inter;font-weight: 700;font-size: 10px;line-height: 18px;letter-spacing: 0%;color: #1A1C21;">
+                                                Subtotal
+                                            </td>
+                                            <td style="font-family: Inter;font-weight: 700;font-size: 10px;line-height: 18px;letter-spacing: 0%;color: #1A1C21;text-align: right;">
+                                                $4,500.00
+                                            </td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td height="25"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#e1e1e1">
+    <tbody>
+    <tr>
+        <td>
+            <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff">
+                <tr>
+                    <td>
+                        <table width="480" border="0" cellpadding="0" cellspacing="0" align="center" class="fullPadding">
+                            <tbody>
+                            <tr>
+                                <td style="width:40px;font-size: 8px; color: #5E6470; font-family: Inter; font-weight:600; line-height: 12px; vertical-align: top; text-align: left;">Terms</td>
+                                <td><p style="background: #D7DAE0;height: 1px"></p></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <p style="color:#5E6470;font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;">Net 15 days, interest of 2% per month (24% per annum) charged on all overdue accounts</p>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td height="20" colspan="2"></td>
+                            </tr>
+                            <tr>
+                                <td style="width:40px;font-size: 8px; color: #5E6470; font-family: Inter; font-weight:600; line-height: 12px; vertical-align: top; text-align: left;">Notes</td>
+                                <td><p style="background: #D7DAE0;height: 1px"></p></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <p style="color:#5E6470;font-family: Inter;font-weight: 400;font-size: 10px;line-height: 14px;letter-spacing: 0%;">[order notes here]</p>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                        <table width="480" border="0" cellpadding="0" cellspacing="0" align="center" class="fullPadding">
+                            <tbody>
+                            <tr class="spacer">
+                                <td height="60"></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <p style="font-size: 10px; font-family: Inter; color: #5E6470;  line-height: 14px;  vertical-align: top; padding:10px 0;">Thank you for the business!</p>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr class="spacer">
+                    <td height="10"></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<table width="100%" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#e1e1e1">
+    <tbody>
+    <tr>
+        <td>
+            <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff">
+                <tr>
+                    <td>
+                        <table width="480" border="0" cellpadding="0" cellspacing="0" align="center" class="fullPadding">
+                            <tbody>
+                            <tr>
+                                <td style="width:110px;font-size: 8px; color: #5E6470; font-family: Inter; font-weight:600; line-height: 12px; vertical-align: top; text-align: left;">BUSINESS INFORMATION</td>
+                                <td><p style="background: #D7DAE0;height: 1px"></p></td>
+                            </tr>
+                            <tr class="spacer">
+                                <td height="10"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+            <table width="600" border="0" cellpadding="0" cellspacing="0" align="center" class="fullTable" bgcolor="#ffffff" style="border-radius: 0 0 10px 10px;">
+                <tr>
+                    <td>
+                        <table width="480" border="0" cellpadding="0" cellspacing="0" align="center" class="fullPadding">
+                            <tbody>
+                            <tr>
+                                <td style="width: 50%;">
+                                    <p style="color:#1A1C21;font-family: Inter;font-weight: 600;font-size: 8px;line-height: 14px;letter-spacing: 0%;">GST #</p>
+                                    <p style="color:#5E6470;font-family: Inter;font-weight: 500;font-size: 8px;line-height: 14px;letter-spacing: 0%;">82379 8541</p>
+                                </td>
+                                <td>
+                                    <p style="color:#1A1C21;font-family: Inter;font-weight: 600;font-size: 8px;line-height: 14px;letter-spacing: 0%;">Contact</p>
+                                    <p style="color:#5E6470;font-family: Inter;font-weight: 500;font-size: 8px;line-height: 14px;letter-spacing: 0%;text-decoration: underline;">admin@icebergdryice.com/p>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+                <tr class="spacer">
+                    <td height="50"></td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

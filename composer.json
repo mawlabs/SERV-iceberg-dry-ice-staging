@@ -9,8 +9,10 @@
         "backpack/crud": "^6.7",
         "backpack/permissionmanager": "^7.2",
         "backpack/theme-tabler": "^1.2",
+        "barryvdh/laravel-dompdf": "^3.1",
         "blade-ui-kit/blade-heroicons": "^2.4",
         "blade-ui-kit/blade-icons": "^1.6",
+        "doctrine/dbal": "^4.2",
         "kyslik/column-sortable": "^6.6",
         "laravel/framework": "^11.9",
         "laravel/tinker": "^2.9",
@@ -54,7 +56,8 @@
             "@php artisan key:generate --ansi",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --graceful --ansi"
-        ]
+        ],
+        "post-install-cmd": ["@php artisan storage:link --quiet"]
     },
     "extra": {
         "laravel": {
