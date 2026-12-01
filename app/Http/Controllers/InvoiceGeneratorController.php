@@ -610,6 +610,13 @@ class InvoiceGeneratorController extends Controller
                     ->delete();
                 break;
 
+            case 'reapply_pricing':
+                if ($editingFinalized) {
+                    return response()->json(['success' => false, 'message' => 'Pricing can only be re-applied to a draft.'], 422);
+                }
+                $this->reapplyPricing($invoice);
+                break;
+
             case 'update_notes':
                 $invoice->update(['notes' => $request->input('notes')]);
                 break;
@@ -1195,6 +1202,66 @@ class InvoiceGeneratorController extends Controller
      * Distinct parent-order ids still referenced by a draft's pivot rows
      * (used to decide which line items to drop when an order is removed).
      */
+    /**
+     * Rebuild a draft's order lines and fees from the customer's CURRENT pricing, for the orders
+     * already on the draft. Lines added by hand and manual flat charges / discounts are kept.
+     * Prices or quantities that were typed over on an order line go back to the order's values.
+     */
+    private function reapplyPricing(Invoice $invoice): void
+    {
+        $pricing  = CustomerPricing::where('customer_id', $invoice->customer_id)->first();
+        $customer = Customer::with('supplyLocation')->find($invoice->customer_id);
+
+        DB::transaction(function () use ($invoice, $pricing, $customer) {
+            InvoiceLineItems::where('invoice_id', $invoice->id)->whereNotNull('order_id')->delete();
+
+            foreach (InvoiceOrders::where('invoice_id', $invoice->id)->get() as $ref) {
+                if ($ref->invoiceable_type === RecurringOrder::class) {
+                    $occurrence = RecurringOrder::with('order.items.product')->find($ref->invoiceable_id);
+                    $order      = $occurrence?->order;
+                    $date       = $occurrence?->scheduled_delivery_date;
+                } else {
+                    $order = Order::with('items.product')->find($ref->invoiceable_id);
+                    $date  = $order?->delivery_date;
+                }
+                if (!$order) {
+                    continue;
+                }
+
+                $lines = [];
+                foreach ($order->items as $item) {
+                    $lines[] = $this->buildLineItem($item, $pricing, $order->id, $date);
+                }
+                foreach ($this->buildFeeLineItems($pricing, $customer, $order, $date) as $fee) {
+                    $lines[] = $fee;
+                }
+                foreach ($lines as $li) {
+                    InvoiceLineItems::create([
+                        'invoice_id'    => $invoice->id,
+                        'order_id'      => $li['order_id'],
+                        'product_id'    => $li['product_id'],
+                        'description'   => $li['description'],
+                        'quantity'      => $li['quantity'],
+                        'unit_price'    => $li['unit_price'],
+                        'total_price'   => $li['total_price'],
+                        'delivery_date' => $li['delivery_date'] ?? null,
+                    ]);
+                }
+            }
+
+            // "Other charges" comes from pricing; discounts and charges added by hand stay.
+            InvoiceFlatCharges::where('invoice_id', $invoice->id)->where('charge_key', 'other_charges')->delete();
+            if ($pricing && !empty($pricing->other_charges) && (float) $pricing->other_charges != 0) {
+                InvoiceFlatCharges::create([
+                    'invoice_id' => $invoice->id,
+                    'charge_key' => 'other_charges',
+                    'label'      => null,
+                    'amount'     => (float) $pricing->other_charges,
+                ]);
+            }
+        });
+    }
+
     private function draftParentOrderIds(Invoice $invoice): array
     {
         $ids = [];

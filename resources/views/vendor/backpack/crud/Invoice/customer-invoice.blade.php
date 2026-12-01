@@ -117,7 +117,13 @@
                             </table>
                         </div>
 
-                        <h5 class="mb-2"><i class="la la-cubes"></i> Line Items</h5>
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="m-0"><i class="la la-cubes"></i> Line Items</h5>
+                            <button type="button" id="reapply-pricing-btn" class="btn btn-sm btn-outline-secondary" style="display:none;"
+                                    title="Refresh prices and fees from the customer's current pricing">
+                                <i class="la la-sync"></i> Re-apply pricing
+                            </button>
+                        </div>
                         <div class="table-responsive-wrapper mb-4">
                             <table id="line-items-table">
                                 <thead>
@@ -457,6 +463,7 @@
                     ? 'Editing invoice #' + draft.invoice_number + ' (number and date stay as issued)'
                     : 'Draft #' + draft.id + (range ? ' · ' + range : '');
                 document.getElementById('draft-card-title').textContent = editing ? 'Edit Invoice' : 'Draft Invoice';
+                document.getElementById('reapply-pricing-btn').style.display = editing ? 'none' : '';
                 document.getElementById('finalize-btn').innerHTML = editing
                     ? '<i class="la la-save"></i> Save Changes'
                     : '<i class="la la-check-circle"></i> Confirm &amp; Generate Invoice';
@@ -644,6 +651,18 @@
                         document.getElementById('new-line-price').value = '';
                         document.getElementById('new-line-description').value = '';
                     }
+                });
+            });
+
+            document.getElementById('reapply-pricing-btn').addEventListener('click', function () {
+                Swal.fire({
+                    title: 'Re-apply pricing?',
+                    html: 'Prices and fees on the order lines are rebuilt from the customer\'s current pricing.<br>Lines and charges you added by hand are kept; prices you typed over on order lines are replaced.',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Yes, re-apply'
+                }).then(result => {
+                    if (result.isConfirmed) sendDraftAction({ action: 'reapply_pricing' });
                 });
             });
 
