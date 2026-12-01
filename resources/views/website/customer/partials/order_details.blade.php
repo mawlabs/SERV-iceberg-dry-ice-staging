@@ -10,6 +10,9 @@
                 </div>
                 <div>
                     @if(($showBillOfLading ?? false) && $recurring && $order->recurringOrders->first())
+                        <button type="button" class="btn btn-primary me-2 edit-delivery-btn" data-id="{{ $order->recurringOrders->first()->id }}">
+                            <i class="la la-edit"></i> Edit delivery
+                        </button>
                         <a href="{{ route('bill-of-lading.recurring', ['recurringOrder' => $order->recurringOrders->first()->id, 'download' => 1]) }}"
                            class="btn btn-outline-secondary me-2">
                             Bill of Lading

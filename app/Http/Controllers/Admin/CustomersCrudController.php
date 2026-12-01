@@ -191,14 +191,15 @@ class CustomersCrudController extends CrudController
             ]);
 
         $deliveries = RecurringOrder::whereIn('order_id', $standing->pluck('id'))
+            ->with('order.items.product')
             ->get()
-            ->map(function (RecurringOrder $r) use ($standing, $summary) {
-                $parent = $standing->firstWhere('id', $r->order_id);
+            ->map(function (RecurringOrder $r) use ($summary) {
+                $own = $r->order; // the standing order with this delivery's own changes applied
 
                 return [
-                    'date' => Carbon::parse($r->scheduled_delivery_date)->setTimeFrom(Carbon::parse($parent->delivery_date)),
-                    'type' => 'Standing', 'summary' => $summary($parent),
-                    'method' => $parent->pickup_delivery, 'po' => $parent->po, 'status' => $r->status, 'invoice_id' => $r->invoice_id,
+                    'date' => Carbon::parse($r->scheduled_delivery_date)->setTimeFrom(Carbon::parse($own->delivery_date)),
+                    'type' => 'Standing', 'summary' => $summary($own),
+                    'method' => $own->pickup_delivery, 'po' => $own->po, 'status' => $r->status, 'invoice_id' => $r->invoice_id,
                 ];
             });
 

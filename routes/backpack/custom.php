@@ -231,6 +231,8 @@ Route::group([
     Route::get('orders/manual/modal/create',[OrderCrudController::class, 'manualCreateModal'])->name('admin.orders.manual.modal.create');
     Route::get('orders/manual/modal/{id}/edit',[OrderCrudController::class, 'manualEditModal'])->name('admin.orders.manual.modal.edit');
     Route::post('orders/recurring/{id}/status', [OrderCrudController::class, 'updateRecurringStatus'])->name('admin.orders.recurring.status');
+    Route::get('orders/recurring/{id}/edit-delivery', [\App\Http\Controllers\Admin\RecurringDeliveryController::class, 'editModal'])->name('admin.orders.recurring.edit-delivery');
+    Route::put('orders/recurring/{id}/update-delivery', [\App\Http\Controllers\Admin\RecurringDeliveryController::class, 'update'])->name('admin.orders.recurring.update-delivery');
 
     Route::get('/customers/search', [CustomersCrudController::class, 'searchCustomers'])
         ->name('admin.customers.search');

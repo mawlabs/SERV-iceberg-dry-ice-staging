@@ -665,6 +665,63 @@
                 loadModalContent('create');
             }
 
+            // ---- Edit one delivery of a standing order ----
+            $(document).on('click', '.edit-delivery-btn', function () {
+                const id = this.dataset.id;
+                $('#orderSummaryModal .modal-content').html('<div class="text-center p-5"><div class="spinner-border text-primary"></div></div>');
+                $.get(`/admin/orders/recurring/${id}/edit-delivery`).done(function (html) {
+                    $('#orderSummaryModal .modal-content').html(html);
+                }).fail(function () {
+                    $('#orderSummaryModal .modal-content').html('<div class="p-4 text-center text-danger">Failed to load the delivery.</div>');
+                });
+            });
+
+            $(document).on('click', '#save-delivery-btn', function () {
+                const form = document.getElementById('delivery-edit-form');
+                if (!form.reportValidity()) return;
+
+                const data = Object.fromEntries(new FormData(form).entries());
+                const dateChanged = data.delivery_date !== form.dataset.originalDate;
+
+                Swal.fire({
+                    title: 'Apply this change to...',
+                    html: dateChanged
+                        ? 'A new date always applies to <b>this delivery only</b>. The other changes can apply to just this delivery, or to it and every later one.'
+                        : 'Just this delivery, or this one and every later delivery of the standing order? Past and invoiced deliveries are never changed.',
+                    icon: 'question',
+                    showDenyButton: true,
+                    showCancelButton: true,
+                    confirmButtonText: 'Just this delivery',
+                    denyButtonText: 'This and all future deliveries',
+                    cancelButtonText: 'Cancel',
+                    confirmButtonColor: '#2563eb',
+                    denyButtonColor: '#0f766e',
+                }).then(choice => {
+                    if (choice.isDismissed) return;
+                    const scope = choice.isConfirmed ? 'this' : 'future';
+
+                    fetch(form.dataset.url, {
+                        method: 'PUT',
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                        },
+                        body: JSON.stringify(Object.assign({}, data, { scope: scope })),
+                    })
+                        .then(res => res.json())
+                        .then(json => {
+                            if (json.success) {
+                                Swal.fire('Saved', json.message, 'success').then(() => window.location.reload());
+                            } else {
+                                const first = json.errors ? Object.values(json.errors)[0][0] : null;
+                                Swal.fire('Not saved', first || json.message || 'The delivery could not be saved.', 'error');
+                            }
+                        })
+                        .catch(() => Swal.fire('Error', 'The delivery could not be saved. Please try again.', 'error'));
+                });
+            });
+
             function validateForm() {
 
                 const fields = [
