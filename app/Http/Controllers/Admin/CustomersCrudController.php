@@ -73,7 +73,7 @@ class CustomersCrudController extends CrudController
     {
         return [
             'name' => 'required|string',
-            'email' => ['required', new \App\Rules\EmailList, 'unique:customers,email'],
+            'email' => ['required', new \App\Rules\EmailList],
             'phone' => 'required|string',
             'address' => 'required|string',
             'city' => 'required|string',
@@ -234,7 +234,7 @@ class CustomersCrudController extends CrudController
         $request->validate([
             'name' => 'required|string|max:255',
             'alias' => 'nullable|string|max:255',
-            'email' => ['nullable', new \App\Rules\EmailList, 'max:255', 'unique:customers,email,' . $id],
+            'email' => ['nullable', new \App\Rules\EmailList, 'max:255'],
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string|max:255',
             'city' => 'nullable|string|max:100',
