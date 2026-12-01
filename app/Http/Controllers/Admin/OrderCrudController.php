@@ -513,6 +513,11 @@ class OrderCrudController extends CrudController
                 ]);
             }
 
+            // A one-time order dated in the past has already been delivered, so it starts as
+            // completed (still unpaid, so it can be invoiced). A standing order keeps running.
+            $deliveryAt = \Carbon\Carbon::parse($request->delivery_date);
+            $alreadyDelivered = $request->recurring !== Order::RECURRING && $deliveryAt->isPast();
+
             $order = Order::create([
                 'customer_name' => isset($customer->name) ? $customer->name : null,
                 'email' => isset($customer->email) ? $customer->email : null,
@@ -521,10 +526,10 @@ class OrderCrudController extends CrudController
                 'pickup_delivery'  => $request->pickup_delivery,
                 'po'        => $request->po_number,
                 'recurring'        => $request->recurring,
-                'delivery_date'    => \Carbon\Carbon::parse($request->delivery_date),
+                'delivery_date'    => $deliveryAt,
                 'notes'            => $request->notes,
                 'origin'           => 'manual',
-                'status'           => 'valid',
+                'status'           => $alreadyDelivered ? Order::COMPLETED : 'valid',
                 'created_by' => auth()->user()->id,
             ] + $this->bolFields($request));
 
