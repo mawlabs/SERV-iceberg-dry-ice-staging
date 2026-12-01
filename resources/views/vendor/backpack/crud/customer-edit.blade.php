@@ -134,9 +134,6 @@
                             <a href="/admin/customers" class="btn btn-secondary btn-submission mx-2">
                                 Close
                             </a>
-                            <button type="button" class="btn btn-danger btn-submission float-end" onclick="confirmDelete()">
-                                Delete Customer
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -307,12 +304,6 @@
                     </div>
                 </div>
             </div>
-
-            {{-- Delete Form --}}
-            <form id="delete-form" method="POST" action="{{ route('customer.custom_delete', $entry->id) }}" style="display:none;">
-                @csrf
-                @method('DELETE')
-            </form>
         </div>
     </div>
 
@@ -646,23 +637,6 @@
             });
         });
         @endif
-
-        function confirmDelete() {
-            Swal.fire({
-                title: 'Are you sure?',
-                text: "This will permanently delete the customer and all related data.",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#e3342f',
-                cancelButtonColor: '#6c757d',
-                confirmButtonText: 'Yes, delete it!',
-                reverseButtons: true
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    document.getElementById('delete-form').submit();
-                }
-            });
-        }
 
         function showAddAddressModal() {
             currentAddressId = null;
