@@ -164,7 +164,7 @@ class CustomersCrudController extends CrudController
             ->orderBy('scheduled_delivery_date')
             ->get()
             ->groupBy('order_id')
-            ->map(fn ($g) => $g->first()->scheduled_delivery_date);
+            ->map(fn ($g) => $g->first());
 
         $standingRows = $standing
             ->sortBy(fn ($o) => [$o->status === Order::VALID ? 0 : 1, Carbon::parse($o->delivery_date)->dayOfWeekIso])
@@ -177,7 +177,8 @@ class CustomersCrudController extends CrudController
                 'po'       => $o->po,
                 'status'   => $o->status === Order::VALID ? 'Active' : 'Discontinued',
                 'active'   => $o->status === Order::VALID,
-                'next'     => isset($nextByOrder[$o->id]) ? Carbon::parse($nextByOrder[$o->id])->format('Y-m-d') : null,
+                'next'     => isset($nextByOrder[$o->id]) ? Carbon::parse($nextByOrder[$o->id]->scheduled_delivery_date)->format('D, Y-m-d') : null,
+                'next_id'  => $nextByOrder[$o->id]->id ?? null,
             ])->values()->all();
 
         // One-time orders and single deliveries of standing orders, side by side.

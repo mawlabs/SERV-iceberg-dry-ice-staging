@@ -37,6 +37,7 @@
                             <th>PO #</th>
                             <th>Next delivery</th>
                             <th>Status</th>
+                            <th>Action</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -50,6 +51,15 @@
                                 <td>{{ $row['next'] ?? '-' }}</td>
                                 <td>
                                     <span class="badge {{ $row['active'] ? 'bg-success' : 'bg-secondary' }}">{{ $row['status'] }}</span>
+                                </td>
+                                <td>
+                                    @if($row['active'] && $row['next_id'])
+                                        <button type="button" class="btn btn-primary btn-sm edit-delivery-btn" data-id="{{ $row['next_id'] }}">
+                                            <i class="la la-edit"></i> Edit
+                                        </button>
+                                    @elseif($row['active'])
+                                        <span class="text-muted small" title="Editing opens the next delivery, and none has been scheduled yet.">No upcoming delivery yet</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

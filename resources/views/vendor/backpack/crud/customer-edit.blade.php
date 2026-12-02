@@ -317,6 +317,13 @@
         </span>
     </div>
 
+    {{-- Edit a standing order's delivery (opened from the Standing Orders table) --}}
+    <div class="modal fade" id="orderSummaryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content"></div>
+        </div>
+    </div>
+
     <div class="modal fade" id="addressModal" tabindex="1">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -1007,4 +1014,5 @@
         }
 
     </script>
+@include('vendor.backpack.crud.inc.delivery_edit_script')
 @endpush

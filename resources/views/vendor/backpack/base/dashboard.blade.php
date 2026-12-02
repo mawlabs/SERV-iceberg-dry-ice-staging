@@ -1794,4 +1794,5 @@
     });
 </script>
 
+@include('vendor.backpack.crud.inc.delivery_edit_script')
 @endpush
