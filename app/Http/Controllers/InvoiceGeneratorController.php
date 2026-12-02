@@ -1089,15 +1089,16 @@ class InvoiceGeneratorController extends Controller
 
     private function buildLineItem($item, $pricing, $orderId, $deliveryDate = null): array
     {
-        if ($pricing) {
-            // One per-lb ice price per customer, for both pellets (1) and blocks (2).
-            if (in_array($item->product_id, [1, 2]) && $pricing->ice_price !== null) {
-                $unitPrice = $pricing->ice_price;
-            } else {
-                $unitPrice = $item->unit_price;
-            }
+        // One per-lb ice price per customer, for both pellets (1) and blocks (2).
+        $isIce = in_array($item->product_id, [1, 2]);
+
+        if ($isIce && $pricing && (float) $pricing->ice_price > 0) {
+            $unitPrice = $pricing->ice_price;
+        } elseif (!$isIce && $pricing) {
+            $unitPrice = $item->unit_price;
         } else {
-            // No customer pricing — fall back to the product's default price
+            // No ice price set. A pricing record can exist only for fees or delivery, with the
+            // ice price left at 0, so 0 means "not set": use the product's default price.
             $unitPrice = $item->product?->price ?? $item->unit_price;
         }
 
