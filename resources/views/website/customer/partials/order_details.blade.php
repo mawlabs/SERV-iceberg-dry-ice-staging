@@ -4,11 +4,11 @@
         <div class="col-12">
             {{-- Page Header --}}
             <section class="header-operation container-fluid animated fadeIn d-flex mb-2 align-items-center justify-content-between d-print-none">
-                <div class="d-flex mb-2 align-items-baseline">
+                <div class="d-flex flex-column mb-2 align-items-baseline">
                     <h1 class="text-capitalize mb-0">Order #{{ str_pad($recurring ? $order->recurringOrders->first()->invoice_id : $order->invoice_id, 4, '0', STR_PAD_LEFT) }}</h1>
                     <p class="ms-2 ml-2 mb-0">View your order details and information.</p>
                 </div>
-                <div>
+                <div class="d-xl-flex">
                     @if(($showBillOfLading ?? false) && $recurring && $order->recurringOrders->first())
                         <button type="button" class="btn btn-primary me-2 edit-delivery-btn" data-id="{{ $order->recurringOrders->first()->id }}">
                             <i class="la la-edit"></i> Edit delivery
