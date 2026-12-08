@@ -234,6 +234,7 @@ Route::group([
     Route::get('automation', [\App\Http\Controllers\Admin\AutomationController::class, 'index'])->name('admin.automation.index');
     Route::post('automation', [\App\Http\Controllers\Admin\AutomationController::class, 'save'])->name('admin.automation.save');
     Route::post('automation/send-bol-now', [\App\Http\Controllers\Admin\AutomationController::class, 'sendBolNow'])->name('admin.automation.send-bol-now');
+    Route::post('automation/month-end-now', [\App\Http\Controllers\Admin\AutomationController::class, 'runMonthEndNow'])->name('admin.automation.month-end-now');
     Route::get('orders/recurring/{id}/edit-delivery', [\App\Http\Controllers\Admin\RecurringDeliveryController::class, 'editModal'])->name('admin.orders.recurring.edit-delivery');
     Route::put('orders/recurring/{id}/update-delivery', [\App\Http\Controllers\Admin\RecurringDeliveryController::class, 'update'])->name('admin.orders.recurring.update-delivery');
 

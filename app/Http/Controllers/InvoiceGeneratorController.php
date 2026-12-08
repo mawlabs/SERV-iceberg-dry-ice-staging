@@ -180,6 +180,41 @@ class InvoiceGeneratorController extends Controller
     }
 
     /**
+     * Month-end: a draft invoice with everything this customer has not been invoiced for, up to the
+     * end of the month (earlier unbilled deliveries included, so nothing is left behind). Returns
+     * null when there is nothing to invoice. Nothing is finalized or emailed.
+     */
+    public function buildMonthEndDraft(Customer $customer, Carbon $monthEnd): ?Invoice
+    {
+        $end = $monthEnd->toDateString();
+
+        $orders = $this->invoiceableOrdersQuery(false)
+            ->where('customer_id', $customer->id)
+            ->whereDate('delivery_date', '<=', $end)
+            ->with(['items.product'])
+            ->get();
+
+        $recurringOrders = $this->invoiceableRecurringQuery(false)
+            ->whereDate('scheduled_delivery_date', '<=', $end)
+            ->whereHas('order', fn ($q) => $q->where('customer_id', $customer->id))
+            ->with(['order.items.product'])
+            ->get();
+
+        if ($orders->isEmpty() && $recurringOrders->isEmpty()) {
+            return null;
+        }
+
+        $earliest = $orders->map(fn ($o) => Carbon::parse($o->delivery_date))
+            ->concat($recurringOrders->map(fn ($r) => Carbon::parse($r->scheduled_delivery_date)))
+            ->min();
+        $start = $earliest->lt($monthEnd->copy()->startOfMonth()) ? $earliest : $monthEnd->copy()->startOfMonth();
+
+        $pricing = CustomerPricing::where('customer_id', $customer->id)->first();
+
+        return $this->createDraftFromOrders($customer->id, $orders, $recurringOrders, $pricing, $start->toDateString(), $end);
+    }
+
+    /**
      * Account-holder one-time orders that can go on an invoice. Shared by the invoice builder
      * and the "not yet invoiced" list so the two can never disagree. Orders on any invoice
      * (draft or finalized) or marked paid are left out unless $includeInvoiced is set.

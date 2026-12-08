@@ -27,6 +27,20 @@
                             midnight, so a later time would never be reached; keep 00:00 until it runs more often.
                         </small>
                     </div>
+                    <div class="col-lg-6">
+                        <h4 class="mb-2"><i class="la la-file-invoice-dollar me-1"></i> Month-end draft invoices</h4>
+                        <p class="text-muted small mb-2">
+                            When a month ends, a draft invoice is built for each customer switched on below, with everything they have not been
+                            invoiced for. You get one email listing them. Nothing is finalized or sent to customers.
+                        </p>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="month_end_enabled" name="month_end_enabled" value="1" @checked($monthEndOn)>
+                            <label class="form-check-label fw-bold" for="month_end_enabled">Build month-end drafts automatically</label>
+                        </div>
+                        @if($monthEndOn && $monthEndFrom)
+                            <small class="text-muted d-block mt-1">On since {{ \Carbon\Carbon::createFromFormat('Y-m', $monthEndFrom)->format('F Y') }}; the first drafts come when that month ends.</small>
+                        @endif
+                    </div>
                 </div>
             </div>
 
@@ -45,6 +59,7 @@
                             <th style="min-width: 260px;">BOL address <small class="text-muted fw-normal">(blank = normal email)</small></th>
                             <th class="text-center">Deliveries today</th>
                             <th>Last BOL sent</th>
+                            <th class="text-center">Month-end draft</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -69,6 +84,10 @@
                                 <td class="small">
                                     {{ isset($lastSent[$customer->id]) ? \Carbon\Carbon::parse($lastSent[$customer->id])->timezone('America/Vancouver')->format('Y-m-d H:i T') : '' }}
                                 </td>
+                                <td class="text-center">
+                                    <input class="form-check-input" type="checkbox" name="auto_monthly_invoice[{{ $customer->id }}]" value="1"
+                                           @checked(old('auto_monthly_invoice.' . $customer->id, $customer->auto_monthly_invoice))>
+                                </td>
                             </tr>
                         @endforeach
                         </tbody>
@@ -86,11 +105,23 @@
                 </button>
                 <span class="text-muted small">Sends to the switched-on customers with deliveries today ({{ $today->format('D, M j') }}) who have not had them yet.</span>
             </div>
+            <div class="d-flex flex-wrap gap-3 align-items-center mt-3">
+                <button type="button" class="btn btn-outline-secondary" id="run-month-end-now" @disabled($lastMonthDone)>
+                    <i class="la la-file-invoice"></i> Build {{ \Carbon\Carbon::createFromFormat('Y-m', $lastMonth)->format('F Y') }} drafts now
+                </button>
+                <span class="text-muted small">
+                    @if($lastMonthDone)
+                        Already built for {{ \Carbon\Carbon::createFromFormat('Y-m', $lastMonth)->format('F Y') }}.
+                    @else
+                        Builds the drafts for last month straight away (works even when the automatic switch is off).
+                    @endif
+                </span>
+            </div>
         </div>
 
         {{-- History --}}
         <div class="row">
-            <div class="col-12">
+            <div class="col-lg-8">
                 <div class="card p-4 mb-4">
                     <h5>Recent BOL emails</h5>
                     @if($recentLogs->isEmpty())
@@ -117,6 +148,20 @@
                             @endforeach
                             </tbody>
                         </table>
+                    @endif
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card p-4 mb-4">
+                    <h5>Month-end runs</h5>
+                    @if($runs->isEmpty())
+                        <p class="text-muted m-0">None yet.</p>
+                    @else
+                        <ul class="list-unstyled m-0">
+                            @foreach($runs as $run)
+                                <li>{{ \Carbon\Carbon::createFromFormat('Y-m', $run->month)->format('F Y') }}: {{ $run->drafts_created }} draft(s), {{ $run->created_at->timezone('America/Vancouver')->format('M j H:i T') }}</li>
+                            @endforeach
+                        </ul>
                     @endif
                 </div>
             </div>
@@ -153,6 +198,15 @@
                 'Yes, send them'
             ));
 
+            const monthBtn = document.getElementById('run-month-end-now');
+            if (!monthBtn.disabled) {
+                monthBtn.addEventListener('click', () => post(
+                    '{{ route('admin.automation.month-end-now') }}',
+                    'Build last month\'s drafts now?',
+                    'A draft invoice is built for each switched-on customer with anything not yet invoiced. Nothing is sent to customers; you get a summary email.',
+                    'Yes, build them'
+                ));
+            }
         })();
     </script>
 @endpush

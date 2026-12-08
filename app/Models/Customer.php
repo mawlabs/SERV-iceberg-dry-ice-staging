@@ -30,10 +30,12 @@ class Customer extends Authenticatable
     'attention',
     'bol_auto_email',
     'bol_email',
+    'auto_monthly_invoice',
   ];
 
     protected $casts = [
         'bol_auto_email'       => 'boolean',
+        'auto_monthly_invoice' => 'boolean',
     ];
 
     protected $hidden = ['password'];
