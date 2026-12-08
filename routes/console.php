@@ -9,3 +9,7 @@ Artisan::command('inspire', function () {
 
 \Illuminate\Support\Facades\Schedule::command('orders:process-recurring')->everyMinute();
 \Illuminate\Support\Facades\Schedule::command('orders:send-daily-summary')->everyMinute();
+
+// Same every-minute pattern as above: each job checks for itself whether it is due and never repeats.
+// The BOL email waits for the send time set on the Automation page.
+\Illuminate\Support\Facades\Schedule::command('bol:send-daily')->everyMinute();

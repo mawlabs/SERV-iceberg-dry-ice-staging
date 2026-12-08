@@ -37,6 +37,16 @@ class BillOfLadingController extends Controller
 
     private function render(Request $request, Order $order, $date, ?Invoice $invoice)
     {
+        $pdf = $this->pdfFor($order, $date, $invoice);
+
+        $filename = 'bill-of-lading-' . $order->id . '.pdf';
+
+        return $request->boolean('download') ? $pdf->download($filename) : $pdf->stream($filename);
+    }
+
+    /** The bill of lading PDF for one delivery. Also used by the automatic morning BOL email. */
+    public function pdfFor(Order $order, $date, ?Invoice $invoice)
+    {
         // The weight entered on the order form wins. Otherwise use the dry ice quantity
         // (lb, boxes excluded) converted to kg.
         if ($order->weight_kg !== null) {
@@ -65,9 +75,7 @@ class BillOfLadingController extends Controller
             ->setOption('isRemoteEnabled', false)
             ->setOption('chroot', public_path());
 
-        $filename = 'bill-of-lading-' . $order->id . '.pdf';
-
-        return $request->boolean('download') ? $pdf->download($filename) : $pdf->stream($filename);
+        return $pdf;
     }
 
     /**

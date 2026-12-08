@@ -27,8 +27,14 @@ class Customer extends Authenticatable
     'postal_code',
     'province',
     'supply_location_id',
-    'attention'
+    'attention',
+    'bol_auto_email',
+    'bol_email',
   ];
+
+    protected $casts = [
+        'bol_auto_email'       => 'boolean',
+    ];
 
     protected $hidden = ['password'];
 
