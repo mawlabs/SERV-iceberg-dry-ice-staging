@@ -519,11 +519,24 @@ class InvoiceGeneratorController extends Controller
                     return response()->json(['success' => false, 'message' => 'An invoice needs at least one order. To remove everything, delete the invoice instead.'], 422);
                 }
 
+                // Which delivery this is, worked out before the reference goes.
+                $removed = $this->deliveryKey($request->invoiceable_type, $request->invoiceable_id);
+                $onInvoice = InvoiceOrders::where('invoice_id', $invoice->id)
+                    ->where('invoiceable_type', $request->invoiceable_type)
+                    ->where('invoiceable_id', $request->invoiceable_id)
+                    ->exists();
+
                 // Removing the pivot row releases the order's reservation.
                 InvoiceOrders::where('invoice_id', $invoice->id)
                     ->where('invoiceable_type', $request->invoiceable_type)
                     ->where('invoiceable_id', $request->invoiceable_id)
                     ->delete();
+
+                // Its own lines. Every delivery of a standing order shares the standing order's id,
+                // so a delivery is told apart by its date.
+                if ($onInvoice && $removed) {
+                    $this->removeDeliveryLines($invoice, $removed);
+                }
 
                 // Drop line items whose parent order is no longer referenced.
                 $remainingParentIds = $this->draftParentOrderIds($invoice);
@@ -1261,6 +1274,44 @@ class InvoiceGeneratorController extends Controller
                 ]);
             }
         });
+    }
+
+    /** [order id the lines carry, delivery date] for an order or a standing-order delivery. */
+    private function deliveryKey(string $type, $id): ?array
+    {
+        if ($type === RecurringOrder::class) {
+            $delivery = RecurringOrder::find($id);
+
+            return $delivery ? [(int) $delivery->order_id, Carbon::parse($delivery->scheduled_delivery_date)->toDateString()] : null;
+        }
+
+        $order = Order::find($id);
+
+        return $order ? [(int) $order->id, Carbon::parse($order->delivery_date)->toDateString()] : null;
+    }
+
+    /** Delete the lines (ice and fees) of one delivery that has just been taken off the invoice. */
+    private function removeDeliveryLines(Invoice $invoice, array $delivery): void
+    {
+        [$orderId, $date] = $delivery;
+
+        $lines = InvoiceLineItems::where('invoice_id', $invoice->id)
+            ->where('order_id', $orderId)
+            ->whereDate('delivery_date', $date)
+            ->get();
+
+        // If another entry still on the invoice is the same order on the same day, only one
+        // set of lines belongs to the removed one.
+        $shared = InvoiceOrders::where('invoice_id', $invoice->id)->get()
+            ->contains(fn ($ref) => $this->deliveryKey($ref->invoiceable_type, $ref->invoiceable_id) === $delivery);
+
+        if ($shared) {
+            $lines = $lines->groupBy(fn ($line) => $line->product_id . '|' . $line->description)
+                ->filter(fn ($same) => $same->count() > 1)
+                ->map(fn ($same) => $same->last());
+        }
+
+        InvoiceLineItems::whereIn('id', $lines->pluck('id'))->delete();
     }
 
     private function draftParentOrderIds(Invoice $invoice): array
