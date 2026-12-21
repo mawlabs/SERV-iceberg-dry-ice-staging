@@ -344,7 +344,9 @@ class ImportLegacyData extends Command
         }
 
         foreach ($parents as $id => $p) {
-            $existing = Order::where('legacy_id', $id)->first();
+            // withTrashed: an order deleted here is only hidden and still holds its legacy_id,
+            // so it counts as imported (and stays deleted).
+            $existing = Order::withTrashed()->where('legacy_id', $id)->first();
             if ($existing) {
                 $this->parents[$id] = $existing;
                 $this->stats['orders_existing']++;
@@ -379,7 +381,7 @@ class ImportLegacyData extends Command
         $seen = [];
 
         foreach ($instances as $r) {
-            if (RecurringOrder::where('legacy_id', $r->orderID)->exists() || Order::where('legacy_id', $r->orderID)->exists()) {
+            if (RecurringOrder::where('legacy_id', $r->orderID)->exists() || Order::withTrashed()->where('legacy_id', $r->orderID)->exists()) {
                 $this->stats['orders_existing']++;
                 continue;
             }
@@ -392,6 +394,13 @@ class ImportLegacyData extends Command
 
             $legacyLbs = $cancelled ? 0 : $this->quantity($r);
             $this->reconAdd($r->customerID, $date, $cancelled ? 0 : 1, 0, $legacyLbs, 0);
+
+            // The standing order was deleted here: don't hang new deliveries on a hidden order.
+            if ($parentLegacy && $parentLegacy->trashed()) {
+                $this->flag('instance_parent_deleted', $r->orderID, $cust->name, "Its standing order #{$parentLegacy->id} was deleted here; delivery on {$date->toDateString()} not imported");
+                $this->stats['skipped']++;
+                continue;
+            }
 
             // A recurring_orders row has no items/time/PO of its own: it inherits them from the parent.
             // Only fold the legacy instance into the schedule when it matches its parent.
@@ -445,7 +454,7 @@ class ImportLegacyData extends Command
     private function importOneTime(array $rows): void
     {
         foreach ($rows as $r) {
-            if (Order::where('legacy_id', $r->orderID)->exists()) {
+            if (Order::withTrashed()->where('legacy_id', $r->orderID)->exists()) {
                 $this->stats['orders_existing']++;
                 continue;
             }
